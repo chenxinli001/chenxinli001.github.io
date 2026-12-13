@@ -962,9 +962,13 @@ section[id] {
   transition: transform 0.4s var(--ease);
 }
 
-.visual-thumb video {
+.visual-thumb video,
+.visual-thumb .reel-anim {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   z-index: 1;
   background: transparent;
   transition: transform 0.4s var(--ease);
