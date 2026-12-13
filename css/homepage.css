@@ -965,8 +965,9 @@ section[id] {
 .visual-thumb video {
   position: absolute;
   inset: 0;
+  z-index: 1;
   opacity: 0;
-  transition: opacity 0.25s var(--ease), transform 0.4s var(--ease);
+  transition: opacity 0.28s var(--ease), transform 0.4s var(--ease);
 }
 
 .visual-thumb video.is-ready {
@@ -991,7 +992,8 @@ section[id] {
   padding: 2px;
 }
 
-.visual-thumb.is-contain img {
+.visual-thumb.is-contain img,
+.visual-thumb.is-contain svg {
   width: 100%;
   height: 100%;
   max-width: 100%;
@@ -999,10 +1001,30 @@ section[id] {
   min-width: 0;
   min-height: 0;
   object-fit: contain;
+  display: block;
+  transition: transform 0.4s var(--ease);
+}
+
+/* Single-request 2x Retina Works thumbnail atlas (3 cols x 6 rows) */
+.visual-thumb.is-atlas {
+  padding: 0;
+}
+
+.visual-thumb.is-atlas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../data/images/thumbs/works-atlas.webp?v=20261213h');
+  background-size: 300% 600%;
+  background-position: calc(var(--ax, 0) * 50%) calc(var(--ay, 0) * 20%);
+  background-repeat: no-repeat;
+  transition: transform 0.4s var(--ease);
 }
 
 .visual-tile:hover .visual-thumb img,
-.visual-tile:hover .visual-thumb video {
+.visual-tile:hover .visual-thumb svg,
+.visual-tile:hover .visual-thumb video,
+.visual-tile:hover .visual-thumb.is-atlas::before {
   transform: scale(1.06);
 }
 
@@ -1010,6 +1032,7 @@ section[id] {
   position: absolute;
   right: 6px;
   bottom: 6px;
+  z-index: 2;
   width: 20px;
   height: 20px;
   border-radius: 50%;
