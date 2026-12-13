@@ -365,7 +365,51 @@
     applyFilter('core');
   }
 
-  /* 8. Click-to-Copy WeChat Pill */
+  /* 8. Writing Expand Toggle (Homepage 4 -> 9) & Blogs Archive Category Filter */
+  function initWritingControls() {
+    const expandBtn = document.getElementById('writing-expand-btn');
+    const cards = Array.from(document.querySelectorAll('.writing-card'));
+    if (expandBtn && cards.length) {
+      let expanded = false;
+      const sync = () => {
+        const coreCount = cards.filter(c => c.dataset.core === 'true').length;
+        cards.forEach(c => {
+          c.classList.toggle('is-hidden', !expanded && c.dataset.core !== 'true');
+        });
+        expandBtn.textContent = expanded
+          ? `Collapse to latest ${coreCount}`
+          : `Show all ${cards.length} articles (+${cards.length - coreCount} more)`;
+      };
+      expandBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        sync();
+      });
+      sync();
+    }
+
+    const blogFilters = Array.from(document.querySelectorAll('.filter-pill[data-blog-filter]'));
+    if (blogFilters.length && cards.length) {
+      const match = (card, f) => f === 'all' || (card.dataset.blogCat || '').split(/\s+/).includes(f);
+      blogFilters.forEach(btn => {
+        const c = btn.querySelector('.count');
+        if (c) c.textContent = String(cards.filter(card => match(card, btn.dataset.blogFilter)).length);
+      });
+      const apply = f => {
+        blogFilters.forEach(b => {
+          const on = b.dataset.blogFilter === f;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        cards.forEach(card => {
+          card.classList.toggle('is-hidden', !match(card, f));
+        });
+      };
+      blogFilters.forEach(btn => btn.addEventListener('click', () => apply(btn.dataset.blogFilter)));
+      apply('all');
+    }
+  }
+
+  /* 9. Click-to-Copy WeChat Pill */
   function initWechatCopy() {
     const btn = document.getElementById('wechat-copy');
     if (!btn) return;
@@ -405,6 +449,7 @@
     initReelVideos();
     initLightbox();
     initPubFilters();
+    initWritingControls();
     initWechatCopy();
   });
 })();

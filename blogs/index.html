@@ -2,168 +2,207 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Writing | Chenxin Li</title>
-  <meta name="description" content="Writing">
+  <meta name="description" content="Bilingual essays, field notes, and agent-harness experiments by Chenxin Li.">
   <link rel="canonical" href="https://chenxinli001.github.io/blogs/">
-  <link rel="stylesheet" href="./blogs.css?v=20261029-writing-bilingual">
+  <link rel="icon" href="../data/images/channels4_profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem('cxli-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../css/homepage.css?v=20261213b">
 </head>
 <body>
-  <main class="page-shell">
-    <section class="hero">
-      <div class="hero-nav">
-        <a href="../">Personal Home</a>
-        <a href="./">Blog Home</a>
+
+  <!-- Shared 56px Sticky Frosted-Paper Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" aria-label="Chenxin Li Home">
+        <span class="brand-mark" aria-hidden="true">CL</span>
+        <span class="brand-name">Chenxin Li</span>
+      </a>
+
+      <nav class="nvs" aria-label="Primary sections">
+        <span class="nav-glide" aria-hidden="true"></span>
+        <a href="../#about">About</a>
+        <a href="../#works">Works</a>
+        <a href="../#publications">Publications</a>
+        <a href="./" data-section="blogs-top" aria-current="true">Blogs</a>
+        <a href="../#honors">Talks &amp; Honors</a>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="theme-toggle" class="topbar-pill theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          <span class="ic-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="ic-sun" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span class="theme-label">Dark</span>
+        </button>
       </div>
-      <div class="hero-kicker">Blogs</div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <main class="page-shell">
+    <section id="blogs-top" class="blogs-hero hy-stage-item" style="--hy-delay: 0ms;">
       <h1>Writing</h1>
+      <p>Long-form essays on AI &amp; political economy, conference field notes, and hands-on agent harness experiments. Every entry is available in English and Chinese.</p>
     </section>
 
-    <section class="blog-list" aria-label="Blog list">
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Field Note · Code Agents</div>
-          <time class="blog-entry-date" datetime="2026-07">July 2026</time>
+    <div class="pub-toolbar">
+      <div class="pub-filters" role="group" aria-label="Filter articles">
+        <button class="filter-pill is-active" type="button" data-blog-filter="all" aria-pressed="true">All <span class="count">9</span></button>
+        <button class="filter-pill" type="button" data-blog-filter="essay" aria-pressed="false">Long Essays <span class="count"></span></button>
+        <button class="filter-pill" type="button" data-blog-filter="note" aria-pressed="false">Field Notes &amp; Topics <span class="count"></span></button>
+        <button class="filter-pill" type="button" data-blog-filter="project" aria-pressed="false">Projects &amp; Labs <span class="count"></span></button>
+      </div>
+      <a class="mini-link" href="../">← Back to Personal Home</a>
+    </div>
+
+    <section class="writing-grid" aria-label="Blog list">
+      <article class="writing-card hy-spot" data-blog-cat="note">
+        <div class="writing-meta">
+          <span class="writing-tag">Field Note · Code Agents</span>
+          <time class="writing-date" datetime="2026-07">July 2026</time>
         </div>
-        <h2><a href="./icml-code-agent/">Situational Awareness from ICML: About Coding Agents</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">来自 ICML 的态势感知：关于 Code Agent</p>
-        <p class="blog-desc">
-          A field note from ICML on why Code Agent became the dense common topic, and why Code-style execution loops may become a general form for next-generation agent capability.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./icml-code-agent/" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./icml-code-agent/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./icml-code-agent/">Situational Awareness from ICML: About Coding Agents</a>
+        <div class="writing-title-zh" lang="zh-CN">来自 ICML 的态势感知：关于 Code Agent</div>
+        <p class="writing-desc">A field note from ICML on why Code Agent became the dense common topic, and why Code-style execution loops may become a general form for next-generation agent capability.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./icml-code-agent/" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./icml-code-agent/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Long Essay · AI & Growth</div>
-          <time class="blog-entry-date" datetime="2026-06">June 2026</time>
+      <article class="writing-card hy-spot" data-blog-cat="essay">
+        <div class="writing-meta">
+          <span class="writing-tag">Long Essay · AI &amp; Growth</span>
+          <time class="writing-date" datetime="2026-06">June 2026</time>
         </div>
-        <h2><a href="./compound-third-paradigm/index.html">The Third Paradigm of Compound Growth</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">复利的第三范式</p>
-        <p class="blog-desc">
-          A mini-book essay on capital compounding, skill compounding, and how AI tools may form a third compounding structure.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./compound-third-paradigm/en/index.html" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./compound-third-paradigm/zh/index.html" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./compound-third-paradigm/index.html">The Third Paradigm of Compound Growth</a>
+        <div class="writing-title-zh" lang="zh-CN">复利的第三范式</div>
+        <p class="writing-desc">A mini-book essay on capital compounding, skill compounding, and how AI tools may form a third compounding structure.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./compound-third-paradigm/en/index.html" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./compound-third-paradigm/zh/index.html" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Long Essay · Agent & Political Economy</div>
-          <time class="blog-entry-date" datetime="2026-06-07">June 7, 2026</time>
+      <article class="writing-card hy-spot" data-blog-cat="essay">
+        <div class="writing-meta">
+          <span class="writing-tag">Long Essay · Agent &amp; Political Economy</span>
+          <time class="writing-date" datetime="2026-06-07">June 7, 2026</time>
         </div>
-        <h2><a href="./division-of-labor/index.html">After Division of Labor</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">分工之后</p>
-        <p class="blog-desc">
-          A mini-book essay on how the Agent era challenges the economic intuition inherited from The Wealth of Nations.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./division-of-labor/en/index.html" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./division-of-labor/zh/index.html" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./division-of-labor/index.html">After Division of Labor</a>
+        <div class="writing-title-zh" lang="zh-CN">分工之后</div>
+        <p class="writing-desc">A mini-book essay on how the Agent era challenges the economic intuition inherited from The Wealth of Nations.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./division-of-labor/en/index.html" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./division-of-labor/zh/index.html" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Labs · Mobile Agents</div>
-          <time class="blog-entry-date" datetime="2026-05-26">May 26, 2026</time>
+      <article class="writing-card hy-spot" data-blog-cat="project">
+        <div class="writing-meta">
+          <span class="writing-tag">Labs · Mobile Agents</span>
+          <time class="writing-date" datetime="2026-05-26">May 26, 2026</time>
         </div>
-        <h2><a href="./mobile-on-mobile-agent-loop/">Mobile-on-Mobile Agent Loop</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">手机端 Agent 驱动同一台手机的 GUI 操作闭环</p>
-        <p class="blog-desc">
-          A small experiment where a phone-side Codex session asks desktop Codex to operate the same Android phone GUI through USB ADB.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./mobile-on-mobile-agent-loop/" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./mobile-on-mobile-agent-loop/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./mobile-on-mobile-agent-loop/">Mobile-on-Mobile Agent Loop</a>
+        <div class="writing-title-zh" lang="zh-CN">手机端 Agent 驱动同一台手机的 GUI 操作闭环</div>
+        <p class="writing-desc">A small experiment where a phone-side Codex session asks desktop Codex to operate the same Android phone GUI through USB ADB.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./mobile-on-mobile-agent-loop/" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./mobile-on-mobile-agent-loop/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Project · Agent Context Infrastructure</div>
-          <time class="blog-entry-date" datetime="2026-05-21">May 21, 2026</time>
+      <article class="writing-card hy-spot" data-blog-cat="project">
+        <div class="writing-meta">
+          <span class="writing-tag">Project · Agent Context Infrastructure</span>
+          <time class="writing-date" datetime="2026-05-21">May 21, 2026</time>
         </div>
-        <h2><a href="./agent-context-manager/">Agent Context Manager: Cross-Harness Memory for Long-Running Agent Work</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">跨 Harness 的上下文压缩与召回</p>
-        <p class="blog-desc">
-          A lightweight context layer that compresses, recalls, and transfers task state across sessions, tools, and agent entrypoints.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./agent-context-manager/" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./agent-context-manager/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./agent-context-manager/">Agent Context Manager: Cross-Harness Memory for Long-Running Agent Work</a>
+        <div class="writing-title-zh" lang="zh-CN">跨 Harness 的上下文压缩与召回</div>
+        <p class="writing-desc">A lightweight context layer that compresses, recalls, and transfers task state across sessions, tools, and agent entrypoints.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./agent-context-manager/" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./agent-context-manager/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Project · Background Computer Use</div>
-          <time class="blog-entry-date" datetime="2026-05-21">May 21, 2026</time>
+      <article class="writing-card hy-spot" data-blog-cat="project">
+        <div class="writing-meta">
+          <span class="writing-tag">Project · Background Computer Use</span>
+          <time class="writing-date" datetime="2026-05-21">May 21, 2026</time>
         </div>
-        <h2><a href="./open-codex-computer-use/">Open Codex Computer Use: Parallel GUI Control for Agentic Workflows</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">面向 Agent 工作流的后台并行 GUI 控制</p>
-        <p class="blog-desc">
-          A local macOS execution layer that lets agents inspect and operate real desktop apps in the background without interrupting your work.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./open-codex-computer-use/" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./open-codex-computer-use/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./open-codex-computer-use/">Open Codex Computer Use: Parallel GUI Control for Agentic Workflows</a>
+        <div class="writing-title-zh" lang="zh-CN">面向 Agent 工作流的后台并行 GUI 控制</div>
+        <p class="writing-desc">A local macOS execution layer that lets agents inspect and operate real desktop apps in the background without interrupting your work.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./open-codex-computer-use/" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./open-codex-computer-use/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Project · Voice-Coding Harness</div>
-          <time class="blog-entry-date" datetime="2026-05-21">May 21, 2026</time>
+      <article class="writing-card hy-spot" data-blog-cat="project">
+        <div class="writing-meta">
+          <span class="writing-tag">Project · Voice-Coding Harness</span>
+          <time class="writing-date" datetime="2026-05-21">May 21, 2026</time>
         </div>
-        <h2><a href="./open-typeless-harness/">Open Typeless Harness: Voice-First Vibe Coding for Agent Workflows</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">面向 Agent 工作流的语音编程 Harness</p>
-        <p class="blog-desc">
-          A self-improving voice-coding harness that turns spoken intent into structured agent instructions, feedback loops, and reusable traces.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./open-typeless-harness/" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./open-typeless-harness/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./open-typeless-harness/">Open Typeless Harness: Voice-First Vibe Coding for Agent Workflows</a>
+        <div class="writing-title-zh" lang="zh-CN">面向 Agent 工作流的语音编程 Harness</div>
+        <p class="writing-desc">A self-improving voice-coding harness that turns spoken intent into structured agent instructions, feedback loops, and reusable traces.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./open-typeless-harness/" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./open-typeless-harness/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Topic · Slides</div>
-          <time class="blog-entry-date" datetime="2026-05-11">May 11, 2026</time>
+      <article class="writing-card hy-spot" data-blog-cat="note">
+        <div class="writing-meta">
+          <span class="writing-tag">Topic · Slides</span>
+          <time class="writing-date" datetime="2026-05-11">May 11, 2026</time>
         </div>
-        <h2><a href="./agent-native-slide-workflows/">AI-native Slides: A Best Practice for Slide Making in the Agent Era</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">AI-native Slides：Agent 时代的幻灯片制作最佳实践</p>
-        <p class="blog-desc">
-          A personal field note on AI-native slide making across PPTX, Slidev, Feishu Docs, Beamer, and image-first versus editable-first workflows.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./agent-native-slide-workflows/" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./agent-native-slide-workflows/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./agent-native-slide-workflows/">AI-native Slides: A Best Practice for Slide Making in the Agent Era</a>
+        <div class="writing-title-zh" lang="zh-CN">AI-native Slides：Agent 时代的幻灯片制作最佳实践</div>
+        <p class="writing-desc">A personal field note on AI-native slide making across PPTX, Slidev, Feishu Docs, Beamer, and image-first versus editable-first workflows.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./agent-native-slide-workflows/" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./agent-native-slide-workflows/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="blog-entry">
-        <div class="blog-entry-meta">
-          <div class="blog-entry-label">Topic · Memory</div>
-          <time class="blog-entry-date" datetime="2026-04-04">April 4, 2026</time>
+      <article class="writing-card hy-spot" data-blog-cat="note">
+        <div class="writing-meta">
+          <span class="writing-tag">Topic · Memory</span>
+          <time class="writing-date" datetime="2026-04-04">April 4, 2026</time>
         </div>
-        <h2><a href="./linear-attention-memory/">Linear Attention as a Generalizable Memory Mechanism</a></h2>
-        <p class="blog-title-zh" lang="zh-CN">Linear Attention 作为可泛化记忆机制</p>
-        <p class="blog-desc">
-          A blog-format public draft on linear attention as a modular memory mechanism for agent pipelines.
-        </p>
-        <div class="blog-entry-actions">
-          <a class="language-pill" href="./linear-attention-memory/" hreflang="en" lang="en">Read</a>
-          <a class="language-pill" href="./linear-attention-memory/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        <a class="writing-title" href="./linear-attention-memory/">Linear Attention as a Generalizable Memory Mechanism</a>
+        <div class="writing-title-zh" lang="zh-CN">Linear Attention 作为可泛化记忆机制</div>
+        <p class="writing-desc">A blog-format public draft on linear attention as a modular memory mechanism for agent pipelines.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./linear-attention-memory/" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./linear-attention-memory/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
     </section>
   </main>
+
+  <footer class="site-foot">
+    <span>&copy; 2026 Chenxin Li (李宸鑫)</span>
+    <span><a href="../">Personal Home</a> · <a href="mailto:chenxinli@link.cuhk.edu.hk">chenxinli@link.cuhk.edu.hk</a></span>
+  </footer>
+
+  <script src="../scripts/homepage.js?v=20261213b"></script>
 </body>
 </html>

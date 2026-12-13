@@ -17,7 +17,7 @@
       }
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="css/homepage.css?v=20261213">
+  <link rel="stylesheet" href="css/homepage.css?v=20261213b">
 </head>
 <body>
 
@@ -34,8 +34,8 @@
         <a href="#about" data-section="about" aria-current="true">About</a>
         <a href="#works" data-section="works">Works</a>
         <a href="#publications" data-section="publications">Publications</a>
+        <a href="#writing" data-section="writing">Blogs</a>
         <a href="#honors" data-section="honors">Talks &amp; Honors</a>
-        <a href="./blogs/">Blogs ↗</a>
       </nav>
 
       <div class="topbar-right">
@@ -1001,10 +1001,154 @@
       </div>
     </section>
 
-    <!-- 03 · Talks, Honors & Service -->
-    <section id="honors" class="module">
+    <!-- 03 · Writing / Blogs (Compact 4 Core + Expand to All 9) -->
+    <section id="writing" class="module">
       <div class="module-heading">
         <span class="module-num">03</span>
+        <h2>Writing</h2>
+        <div class="module-meta">
+          <a href="./blogs/">Full archive (/blogs/) ↗</a>
+        </div>
+      </div>
+      <p class="module-desc">Bilingual essays, conference field notes, and open agent-harness experiments.</p>
+
+      <div class="writing-grid">
+        <article class="writing-card hy-spot" data-core="true">
+          <div class="writing-meta">
+            <span class="writing-tag">Field Note · Code Agents</span>
+            <time class="writing-date" datetime="2026-07">Jul 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/icml-code-agent/">Situational Awareness from ICML: About Coding Agents</a>
+          <div class="writing-title-zh" lang="zh-CN">来自 ICML 的态势感知：关于 Code Agent</div>
+          <p class="writing-desc">A field note from ICML on why Code Agent became the dense common topic, and why Code-style execution loops may become a general form for next-generation agent capability.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/icml-code-agent/" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/icml-code-agent/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+
+        <article class="writing-card hy-spot" data-core="true">
+          <div class="writing-meta">
+            <span class="writing-tag">Long Essay · AI &amp; Growth</span>
+            <time class="writing-date" datetime="2026-06">Jun 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/compound-third-paradigm/index.html">The Third Paradigm of Compound Growth</a>
+          <div class="writing-title-zh" lang="zh-CN">复利的第三范式</div>
+          <p class="writing-desc">A mini-book essay on capital compounding, skill compounding, and how AI tools may form a third compounding structure.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/compound-third-paradigm/en/index.html" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/compound-third-paradigm/zh/index.html" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+
+        <article class="writing-card hy-spot" data-core="true">
+          <div class="writing-meta">
+            <span class="writing-tag">Long Essay · Political Economy</span>
+            <time class="writing-date" datetime="2026-06-07">Jun 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/division-of-labor/index.html">After Division of Labor</a>
+          <div class="writing-title-zh" lang="zh-CN">分工之后</div>
+          <p class="writing-desc">A mini-book essay on how the Agent era challenges the economic intuition inherited from The Wealth of Nations.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/division-of-labor/en/index.html" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/division-of-labor/zh/index.html" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+
+        <article class="writing-card hy-spot" data-core="true">
+          <div class="writing-meta">
+            <span class="writing-tag">Labs · Mobile Agents</span>
+            <time class="writing-date" datetime="2026-05-26">May 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/mobile-on-mobile-agent-loop/">Mobile-on-Mobile Agent Loop</a>
+          <div class="writing-title-zh" lang="zh-CN">手机端 Agent 驱动同一台手机的 GUI 操作闭环</div>
+          <p class="writing-desc">A small experiment where a phone-side Codex session asks desktop Codex to operate the same Android phone GUI through USB ADB.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/mobile-on-mobile-agent-loop/" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/mobile-on-mobile-agent-loop/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+
+        <article class="writing-card hy-spot is-hidden" data-core="false">
+          <div class="writing-meta">
+            <span class="writing-tag">Project · Context Infrastructure</span>
+            <time class="writing-date" datetime="2026-05-21">May 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/agent-context-manager/">Agent Context Manager: Cross-Harness Memory for Long-Running Agent Work</a>
+          <div class="writing-title-zh" lang="zh-CN">跨 Harness 的上下文压缩与召回</div>
+          <p class="writing-desc">A lightweight context layer that compresses, recalls, and transfers task state across sessions, tools, and agent entrypoints.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/agent-context-manager/" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/agent-context-manager/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+
+        <article class="writing-card hy-spot is-hidden" data-core="false">
+          <div class="writing-meta">
+            <span class="writing-tag">Project · Computer Use</span>
+            <time class="writing-date" datetime="2026-05-21">May 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/open-codex-computer-use/">Open Codex Computer Use: Parallel GUI Control for Agentic Workflows</a>
+          <div class="writing-title-zh" lang="zh-CN">面向 Agent 工作流的后台并行 GUI 控制</div>
+          <p class="writing-desc">A local macOS execution layer that lets agents inspect and operate real desktop apps in the background without interrupting your work.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/open-codex-computer-use/" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/open-codex-computer-use/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+
+        <article class="writing-card hy-spot is-hidden" data-core="false">
+          <div class="writing-meta">
+            <span class="writing-tag">Project · Voice-Coding Harness</span>
+            <time class="writing-date" datetime="2026-05-21">May 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/open-typeless-harness/">Open Typeless Harness: Voice-First Vibe Coding for Agent Workflows</a>
+          <div class="writing-title-zh" lang="zh-CN">面向 Agent 工作流的语音编程 Harness</div>
+          <p class="writing-desc">A self-improving voice-coding harness that turns spoken intent into structured agent instructions, feedback loops, and reusable traces.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/open-typeless-harness/" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/open-typeless-harness/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+
+        <article class="writing-card hy-spot is-hidden" data-core="false">
+          <div class="writing-meta">
+            <span class="writing-tag">Topic · Slides</span>
+            <time class="writing-date" datetime="2026-05-11">May 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/agent-native-slide-workflows/">AI-native Slides: A Best Practice for Slide Making in the Agent Era</a>
+          <div class="writing-title-zh" lang="zh-CN">AI-native Slides：Agent 时代的幻灯片制作最佳实践</div>
+          <p class="writing-desc">A personal field note on AI-native slide making across PPTX, Slidev, Feishu Docs, Beamer, and image-first versus editable-first workflows.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/agent-native-slide-workflows/" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/agent-native-slide-workflows/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+
+        <article class="writing-card hy-spot is-hidden" data-core="false">
+          <div class="writing-meta">
+            <span class="writing-tag">Topic · Memory</span>
+            <time class="writing-date" datetime="2026-04-04">Apr 2026</time>
+          </div>
+          <a class="writing-title" href="./blogs/linear-attention-memory/">Linear Attention as a Generalizable Memory Mechanism</a>
+          <div class="writing-title-zh" lang="zh-CN">Linear Attention 作为可泛化记忆机制</div>
+          <p class="writing-desc">A blog-format public draft on linear attention as a modular memory mechanism for agent pipelines.</p>
+          <div class="writing-actions">
+            <a class="mini-link" href="./blogs/linear-attention-memory/" hreflang="en" lang="en">Read</a>
+            <a class="mini-link" href="./blogs/linear-attention-memory/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="pub-expand-wrap">
+        <button id="writing-expand-btn" class="pub-expand-btn" type="button">Show all 9 articles (+5 more)</button>
+      </div>
+    </section>
+
+    <!-- 04 · Talks, Honors & Service -->
+    <section id="honors" class="module">
+      <div class="module-heading">
+        <span class="module-num">04</span>
         <h2>Talks, Honors &amp; Service</h2>
       </div>
 
@@ -1089,6 +1233,6 @@
     </div>
   </div>
 
-  <script src="scripts/homepage.js?v=20261213"></script>
+  <script src="scripts/homepage.js?v=20261213b"></script>
 </body>
 </html>
