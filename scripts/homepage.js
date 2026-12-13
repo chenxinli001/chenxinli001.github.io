@@ -226,93 +226,41 @@
     window.addEventListener('hashchange', () => setTimeout(flushVisible, 80));
   }
 
-  /* 5. Showreel Preview Videos (Autoplay after cover atlas loads, serialized to prevent HTTP/2 contention) */
+  /* 5. Showreel Preview Videos (Native Autoplay + Reliable Resume, Never Hidden) */
   function initReelVideos() {
     const videos = Array.from(document.querySelectorAll('.reel-video'));
     if (!videos.length) return;
 
-    const visibleSet = new Set();
+    const visibleSet = new Set(videos);
     const safePlay = v => {
-      if (reducedMotion.matches || document.hidden || !v.src) return;
+      if (document.hidden) return;
       v.muted = true;
-      v.play().catch(() => {});
-    };
-
-    const attachAndPlay = v => {
-      if (v.dataset.attached) {
-        safePlay(v);
-        return Promise.resolve();
+      v.defaultMuted = true;
+      v.playsInline = true;
+      if (v.paused) {
+        v.play().catch(() => {});
       }
-      const dataSrc = v.dataset.src;
-      if (!dataSrc) {
-        safePlay(v);
-        return Promise.resolve();
-      }
-      v.dataset.attached = '1';
-      return new Promise(resolve => {
-        let done = false;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          resolve();
-        };
-        const timer = setTimeout(finish, 2600);
-        const onReady = () => {
-          clearTimeout(timer);
-          v.classList.add('is-ready');
-          safePlay(v);
-          finish();
-        };
-        v.addEventListener('loadeddata', onReady, { once: true });
-        v.addEventListener('canplay', onReady, { once: true });
-        v.addEventListener('error', () => {
-          clearTimeout(timer);
-          v.classList.remove('is-ready');
-          v.closest('.reel-card, .visual-tile')?.classList.add('has-error');
-          finish();
-        }, { once: true });
-        v.preload = 'auto';
-        v.src = dataSrc;
-        v.load();
-      });
     };
 
     videos.forEach(v => {
       v.muted = true;
       v.defaultMuted = true;
       v.playsInline = true;
-      v.addEventListener('playing', () => v.classList.add('is-ready'));
+      v.autoplay = true;
+      v.loop = true;
+
+      const tryPlay = () => {
+        if (visibleSet.has(v)) safePlay(v);
+      };
+      v.addEventListener('loadeddata', tryPlay);
+      v.addEventListener('canplay', tryPlay);
+      v.addEventListener('canplaythrough', tryPlay);
+      v.addEventListener('error', () => {
+        v.closest('.reel-card, .visual-tile')?.classList.add('has-error');
+      });
+
+      safePlay(v);
     });
-
-    // Wait for Works cover atlas so videos never starve cover thumbnails on slow links
-    const waitForCovers = new Promise(resolve => {
-      let settled = false;
-      const done = () => { if (!settled) { settled = true; resolve(); } };
-      const cap = setTimeout(done, 1600);
-      const probe = new Image();
-      probe.onload = probe.onerror = () => { clearTimeout(cap); done(); };
-      probe.src = 'data/images/thumbs/works-atlas.webp?v=20261213h';
-      if (probe.complete) { clearTimeout(cap); done(); }
-    });
-
-    // Sequentially warm & autoplay all cover videos right after covers appear (no click required)
-    let queueStarted = false;
-    const startSerialAutoplay = async () => {
-      if (queueStarted || reducedMotion.matches) return;
-      queueStarted = true;
-      await waitForCovers;
-      for (const v of videos) {
-        if (document.hidden) break;
-        await attachAndPlay(v);
-      }
-    };
-
-    if (document.readyState === 'complete') {
-      startSerialAutoplay();
-    } else {
-      window.addEventListener('load', startSerialAutoplay, { once: true });
-      waitForCovers.then(startSerialAutoplay);
-    }
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => {
@@ -320,28 +268,31 @@
           const v = entry.target;
           if (entry.isIntersecting) {
             visibleSet.add(v);
-            if (v.dataset.attached) safePlay(v);
-            else waitForCovers.then(() => attachAndPlay(v));
+            safePlay(v);
           } else {
             visibleSet.delete(v);
-            if (v.dataset.attached) v.pause();
+            if (v.readyState >= 2 && !v.paused) v.pause();
           }
         });
-      }, { rootMargin: '240px 0px 240px 0px', threshold: 0.01 });
+      }, { rootMargin: '400px 0px 400px 0px', threshold: 0.01 });
       videos.forEach(v => io.observe(v));
-    } else {
-      videos.forEach(v => visibleSet.add(v));
     }
+
+    // Fallback unlock if browser autoplay policy deferred initial play until first scroll/pointer
+    const resumeVisible = () => {
+      videos.forEach(v => {
+        if (visibleSet.has(v) && v.paused) safePlay(v);
+      });
+    };
+    window.addEventListener('scroll', resumeVisible, { passive: true, once: true });
+    window.addEventListener('pointerdown', resumeVisible, { passive: true, once: true });
+    window.addEventListener('touchstart', resumeVisible, { passive: true, once: true });
 
     document.addEventListener('visibilitychange', () => {
       videos.forEach(v => {
         if (document.hidden) v.pause();
         else if (visibleSet.has(v)) safePlay(v);
       });
-    });
-
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) videos.forEach(v => v.pause());
     });
   }
 
