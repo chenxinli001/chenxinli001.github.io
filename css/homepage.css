@@ -138,7 +138,7 @@ body {
     var(--bg);
 }
 
-/* Tactile warm paper grain overlay */
+/* Tactile warm paper grain overlay + subtle ambient light drift */
 body::before {
   content: "";
   position: fixed;
@@ -150,8 +150,27 @@ body::before {
   opacity: 0.19;
 }
 
+body::after {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 32% at 20% 18%, color-mix(in oklab, var(--clay) 9%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 82% 72%, color-mix(in oklab, var(--viz-ochre) 8%, transparent), transparent 72%);
+  animation: paperBreathe 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
 :root.dark body::before {
   opacity: 0.075;
+}
+
+:root.dark body::after {
+  background:
+    radial-gradient(36% 32% at 20% 18%, color-mix(in oklab, var(--clay) 12%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 82% 72%, color-mix(in oklab, var(--viz-ochre) 8%, transparent), transparent 72%);
 }
 
 header, main, footer {
@@ -591,6 +610,15 @@ section[id] {
   background: var(--sunken);
   box-shadow: var(--card-ring), 0 16px 32px -20px rgba(34, 24, 14, 0.34);
   aspect-ratio: 4 / 4.75;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  will-change: transform;
+}
+
+.hero-portrait-wrap:hover {
+  box-shadow:
+    0 0 0 1.5px color-mix(in oklab, var(--clay) 42%, transparent),
+    0 22px 42px -18px rgba(34, 24, 14, 0.42);
 }
 
 .hero-portrait {
@@ -599,11 +627,11 @@ section[id] {
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.55s var(--ease);
 }
 
 .hero-portrait-wrap:hover .hero-portrait {
-  transform: scale(1.03);
+  transform: scale(1.045);
 }
 
 /* === Featured Showreels Strip === */
@@ -813,8 +841,8 @@ section[id] {
   overflow: hidden;
   transition:
     background-color 0.24s var(--ease),
-    box-shadow 0.26s var(--ease),
-    transform 0.28s var(--ease),
+    box-shadow 0.28s var(--ease),
+    transform 0.32s var(--ease),
     border-color 0.24s var(--ease);
 }
 
@@ -826,18 +854,18 @@ section[id] {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--clay) 11%, transparent),
-    transparent 68%
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--clay) 18%, transparent),
+    transparent 66%
   );
   transition: opacity 0.26s var(--ease);
 }
 
 :root.dark .hy-spot::after {
   background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--clay) 17%, transparent),
-    transparent 68%
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--clay) 24%, transparent),
+    transparent 66%
   );
 }
 
@@ -846,10 +874,10 @@ section[id] {
 }
 
 .hy-spot:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--clay) 34%, var(--line-hard)),
-    0 16px 32px -22px rgba(34, 24, 14, 0.28);
+    0 0 0 1px color-mix(in oklab, var(--clay) 42%, var(--line-hard)),
+    0 20px 38px -22px rgba(34, 24, 14, 0.32);
 }
 
 /* === Selected Works Cards (01 - 04 Storyline) === */
@@ -891,14 +919,23 @@ section[id] {
   border: 1px solid var(--line-soft);
   text-decoration: none;
   color: var(--ink-soft);
-  transition: transform 0.22s var(--ease), border-color 0.2s var(--ease);
+  transition:
+    transform 0.28s var(--ease-spring),
+    border-color 0.22s var(--ease),
+    box-shadow 0.28s var(--ease),
+    color 0.18s var(--ease);
 }
 
 .visual-tile:hover {
   text-decoration: none;
   color: var(--clay);
-  border-color: color-mix(in oklab, var(--clay) 45%, transparent);
-  transform: translateY(-1.5px);
+  border-color: color-mix(in oklab, var(--clay) 52%, transparent);
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 12px 24px -14px rgba(34, 24, 14, 0.34);
+}
+
+.visual-tile:active {
+  transform: translateY(-1px) scale(0.98);
 }
 
 .visual-thumb {
@@ -906,13 +943,14 @@ section[id] {
   width: 100%;
   height: 76px;
   background: var(--raised);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .work-visual-grid.is-two .visual-thumb {
-  height: 92px;
+  height: 112px;
 }
 
 .visual-thumb img,
@@ -927,6 +965,12 @@ section[id] {
 .visual-thumb video {
   position: absolute;
   inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease), transform 0.4s var(--ease);
+}
+
+.visual-thumb video.is-ready {
+  opacity: 1;
 }
 
 .visual-tile.has-error video {
@@ -948,16 +992,18 @@ section[id] {
 }
 
 .visual-thumb.is-contain img {
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
 }
 
 .visual-tile:hover .visual-thumb img,
 .visual-tile:hover .visual-thumb video {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .visual-play-dot {
@@ -973,10 +1019,12 @@ section[id] {
   color: #fff;
   font-size: 8px;
   padding-left: 1px;
+  transition: background-color 0.2s var(--ease), transform 0.28s var(--ease-spring);
 }
 
 .visual-tile:hover .visual-play-dot {
   background: var(--clay);
+  transform: scale(1.18);
 }
 
 .visual-label {
@@ -1651,6 +1699,12 @@ section[id] {
   height: 100%;
   border: 0;
   background: var(--bg);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+
+.blog-window.is-loading .blog-win-frame {
+  opacity: 0.35;
+  transform: translateY(5px);
 }
 
 .blog-win-foot {
@@ -1969,15 +2023,68 @@ section[id] {
   display: block;
 }
 
-/* === Paper-Damped Motion 2.1 === */
+/* === Paper-Damped Motion 2.2 (Choreographed & Tactile) === */
+@keyframes paperBreathe {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.85; }
+  50% { transform: translate3d(1.5%, 1.2%, 0) scale(1.04); opacity: 1; }
+  100% { transform: translate3d(-0.8%, 1.8%, 0) scale(1.01); opacity: 0.88; }
+}
+
 @keyframes hyStageIn {
-  from { opacity: 0.65; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(2.5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes hyPortraitIn {
+  from {
+    opacity: 0;
+    transform: perspective(700px) translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(700px) translateY(0) scale(1);
+  }
 }
 
 @keyframes hyCardPop {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hyTilePop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pubFilterIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes hyPulse {
@@ -1986,16 +2093,72 @@ section[id] {
 }
 
 .hy-stage-item {
-  animation: hyStageIn 0.24s var(--ease) var(--hy-delay, 0ms) both;
+  animation: hyStageIn 0.56s var(--ease) var(--hy-delay, 0ms) both;
+}
+
+.hero-card .hero-title {
+  animation: hyStageIn 0.52s var(--ease) 50ms both;
+}
+
+.hero-card .hero-bio {
+  animation: hyStageIn 0.56s var(--ease) 120ms both;
+}
+
+.hero-card .social-bar .social-pill {
+  animation: hyTilePop 0.44s var(--ease-spring) calc(170ms + var(--i, 0) * 38ms) both;
+}
+
+.hero-card .hero-portrait-wrap {
+  animation: hyPortraitIn 0.68s var(--ease) 110ms both;
+}
+
+/* Module divider draw-in on scroll */
+.module {
+  position: relative;
+}
+
+.module::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--clay), color-mix(in oklab, var(--clay) 28%, transparent) 48%, transparent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.72s var(--ease), opacity 0.45s var(--ease);
+}
+
+.module.is-seen::before {
+  transform: scaleX(1);
+  opacity: 0.85;
 }
 
 .hy-reveal-wait {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(24px) scale(0.985);
 }
 
 .hy-reveal-in {
-  animation: hyCardPop 0.28s var(--ease) var(--hy-delay, 0ms) both;
+  animation: hyCardPop 0.58s var(--ease) var(--hy-delay, 0ms) both;
+}
+
+.work-card.hy-reveal-in .visual-tile {
+  animation: hyTilePop 0.46s var(--ease-spring) calc(80ms + var(--ti, 0) * 45ms) both;
+}
+
+.pub-item.is-stagger-in {
+  animation: pubFilterIn 0.36s var(--ease) calc(var(--pi, 0) * 24ms) both;
+}
+
+.pub-item {
+  transition: background-color 0.2s var(--ease), transform 0.22s var(--ease);
+}
+
+.pub-item:hover {
+  transform: translateX(3px);
 }
 
 /* === Responsive Breakpoints === */

@@ -120,7 +120,7 @@
     }
   }
 
-  /* 3. Pointer-Tracking Warm Paper Spotlight */
+  /* 3. Pointer-Tracking Warm Paper Spotlight + Portrait Subtle 3D Tilt */
   function initSpotlights() {
     if (reducedMotion.matches) return;
     document.querySelectorAll('.hy-spot').forEach(el => {
@@ -130,12 +130,45 @@
         el.style.setProperty('--my', `${e.clientY - rect.top}px`);
       }, { passive: true });
     });
+
+    // Stagger index for Hero social pills & work tiles
+    document.querySelectorAll('.hero-card .social-bar .social-pill').forEach((el, i) => {
+      el.style.setProperty('--i', String(i));
+    });
+    document.querySelectorAll('.work-card').forEach(card => {
+      card.querySelectorAll('.visual-tile').forEach((tile, i) => {
+        tile.style.setProperty('--ti', String(i));
+      });
+    });
+
+    // Subtle tactile 3D tilt on hero portrait
+    const portrait = document.querySelector('.hero-portrait-wrap');
+    if (portrait && window.matchMedia('(pointer: fine)').matches) {
+      portrait.addEventListener('pointermove', e => {
+        const r = portrait.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        portrait.style.setProperty('--ry', `${(px * 6.5).toFixed(2)}deg`);
+        portrait.style.setProperty('--rx', `${(-py * 6.5).toFixed(2)}deg`);
+      }, { passive: true });
+      portrait.addEventListener('pointerleave', () => {
+        portrait.style.setProperty('--ry', '0deg');
+        portrait.style.setProperty('--rx', '0deg');
+      });
+    }
   }
 
-  /* 4. Subtle Below-the-Fold Scroll Reveal (Non-blocking, instant on fast jump) */
+  /* 4. Choreographed In-Viewport Scroll Reveal (Visible motion + fast-jump safe) */
   function initScrollReveal() {
-    const items = Array.from(document.querySelectorAll('[data-reveal]'));
-    if (!items.length || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+    const modules = Array.from(document.querySelectorAll('.module'));
+    const headings = Array.from(document.querySelectorAll('.module-heading'));
+    const cards = Array.from(document.querySelectorAll('[data-reveal]'));
+    const targets = [...headings, ...cards];
+
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      modules.forEach(m => m.classList.add('is-seen'));
+      return;
+    }
 
     const reveal = el => {
       if (!el.classList.contains('hy-reveal-wait')) return;
@@ -149,45 +182,80 @@
         reveal(entry.target);
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '120px 0px 120px 0px', threshold: 0.01 });
+    }, { rootMargin: '0px 0px -42px 0px', threshold: 0.04 });
 
-    items.forEach((el, idx) => {
+    const modIo = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-seen');
+        modIo.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.01 });
+
+    modules.forEach(m => {
+      if (m.getBoundingClientRect().top < window.innerHeight * 0.92) m.classList.add('is-seen');
+      else modIo.observe(m);
+    });
+
+    targets.forEach((el, idx) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 80) return;
-      el.style.setProperty('--hy-delay', `${Math.min(idx % 3, 2) * 35}ms`);
+      if (rect.top < window.innerHeight * 0.92) return;
+      el.style.setProperty('--hy-delay', `${Math.min(idx % 3, 2) * 55}ms`);
       el.classList.add('hy-reveal-wait');
       io.observe(el);
     });
 
+    // Safety net when user jumps quickly to bottom / anchor
     const flushVisible = () => {
-      items.forEach(el => {
+      targets.forEach(el => {
         if (!el.classList.contains('hy-reveal-wait')) return;
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 120) {
+        if (rect.top < window.innerHeight - 24) {
           reveal(el);
           io.unobserve(el);
         }
       });
+      modules.forEach(m => {
+        if (!m.classList.contains('is-seen') && m.getBoundingClientRect().top < window.innerHeight - 24) {
+          m.classList.add('is-seen');
+          modIo.unobserve(m);
+        }
+      });
     };
     window.addEventListener('scroll', flushVisible, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(flushVisible, 80));
   }
 
-  /* 5. Showreel Preview Videos (Viewport & Visibility Aware) */
+  /* 5. Showreel Preview Videos (Autoplay on load + Viewport & Visibility Aware) */
   function initReelVideos() {
     const videos = Array.from(document.querySelectorAll('.reel-video'));
     if (!videos.length) return;
 
     const visibleSet = new Set();
     const safePlay = v => {
-      if (reducedMotion.matches || document.hidden || navigator.connection?.saveData) return;
+      if (reducedMotion.matches || document.hidden) return;
+      v.muted = true;
       v.play().catch(() => {});
     };
 
     videos.forEach(v => {
       v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      const markReady = () => v.classList.add('is-ready');
+      if (v.readyState >= 2) markReady();
+      v.addEventListener('loadeddata', markReady);
+      v.addEventListener('canplay', () => {
+        markReady();
+        if (visibleSet.has(v)) safePlay(v);
+      });
+      v.addEventListener('playing', markReady);
       v.addEventListener('error', () => {
+        v.classList.remove('is-ready');
         v.closest('.reel-card, .visual-tile')?.classList.add('has-error');
       });
+      // Kick off autoplay immediately without waiting for click
+      safePlay(v);
     });
 
     if ('IntersectionObserver' in window) {
@@ -202,7 +270,7 @@
             v.pause();
           }
         });
-      }, { threshold: 0.15 });
+      }, { rootMargin: '240px 0px 240px 0px', threshold: 0.01 });
       videos.forEach(v => io.observe(v));
     } else {
       videos.forEach(v => { visibleSet.add(v); safePlay(v); });
@@ -328,14 +396,23 @@
     const totalCount = items.length;
     const coreCount = items.filter(it => it.dataset.core === 'true').length;
 
-    const applyFilter = filter => {
+    const applyFilter = (filter, animate = true) => {
       filterBtns.forEach(b => {
         const on = b.dataset.filter === filter;
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', String(on));
       });
+      let visIdx = 0;
       items.forEach(item => {
-        item.classList.toggle('is-hidden', !matchesFilter(item, filter));
+        const show = matchesFilter(item, filter);
+        item.classList.toggle('is-hidden', !show);
+        item.classList.remove('is-stagger-in');
+        if (show && animate && !reducedMotion.matches) {
+          item.style.setProperty('--pi', String(Math.min(visIdx, 14)));
+          void item.offsetWidth;
+          item.classList.add('is-stagger-in');
+          visIdx++;
+        }
       });
       if (expandBtn) {
         if (filter === 'core') {
@@ -355,18 +432,18 @@
     };
 
     filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter, true));
     });
 
     expandBtn?.addEventListener('click', () => {
       const next = expandBtn.dataset.next || 'all';
-      applyFilter(next);
+      applyFilter(next, true);
       if (next === 'core') {
         document.getElementById('publications')?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       }
     });
 
-    applyFilter('core');
+    applyFilter('core', false);
   }
 
   /* 8. Writing Expand Toggle (Homepage 4 -> 9) & Blogs Archive Category Filter */
