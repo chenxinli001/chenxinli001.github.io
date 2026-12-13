@@ -1444,6 +1444,265 @@ section[id] {
   max-width: 64ch;
 }
 
+/* === Embedded Mode for /blogs/ inside Homepage Viewport === */
+:root.is-embedded .topbar,
+:root.is-embedded .site-foot,
+:root.is-embedded .back-home-link {
+  display: none !important;
+}
+
+:root.is-embedded .page-shell {
+  padding: 16px 18px 26px;
+}
+
+:root.is-embedded .blogs-hero {
+  padding: 15px 18px;
+  margin-bottom: 12px;
+}
+
+:root.is-embedded .blogs-hero h1 {
+  font-size: clamp(20px, 2.1vw, 24px);
+  margin-bottom: 4px;
+}
+
+:root.is-embedded .blogs-hero p {
+  font-size: 13px;
+  line-height: 1.54;
+}
+
+:root.is-embedded .writing-card {
+  padding: 15px 16px;
+  gap: 5px;
+}
+
+:root.is-embedded .writing-title {
+  font-size: 14.4px;
+}
+
+:root.is-embedded .writing-title-zh {
+  font-size: 12.4px;
+}
+
+:root.is-embedded .writing-desc {
+  font-size: 12.6px;
+}
+
+/* === Embedded Independent-Page Blog Window (04 Blogs) === */
+.blog-window {
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--card-ring), 0 18px 40px -26px rgba(34, 24, 14, 0.30);
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+}
+
+.blog-win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--raised);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.blog-win-left,
+.blog-win-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.blog-win-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 6px;
+  padding-right: 10px;
+  border-right: 1px solid var(--line-soft);
+}
+
+.blog-win-dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-hard);
+}
+
+.blog-win-dots i:first-child {
+  background: color-mix(in oklab, var(--clay) 62%, var(--line-hard));
+}
+
+.blog-win-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-pill);
+  background: var(--popover);
+  color: var(--ink-soft);
+  font: 500 11.8px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease), transform 0.14s var(--ease), opacity 0.16s var(--ease);
+}
+
+.blog-win-btn:hover:not(:disabled) {
+  text-decoration: none;
+  color: var(--clay-deep);
+  border-color: color-mix(in oklab, var(--clay) 42%, transparent);
+  background: var(--clay-soft);
+}
+
+:root.dark .blog-win-btn:hover:not(:disabled) {
+  color: var(--clay);
+}
+
+.blog-win-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.blog-win-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.blog-win-btn.is-active {
+  background: var(--clay-soft);
+  border-color: color-mix(in oklab, var(--clay) 38%, transparent);
+  color: var(--clay-deep);
+  font-weight: 600;
+}
+
+:root.dark .blog-win-btn.is-active {
+  color: var(--clay);
+}
+
+.blog-win-btn.is-primary {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: #fffdf9;
+  font-weight: 600;
+}
+
+.blog-win-btn.is-primary:hover {
+  background: var(--clay-deep);
+  border-color: var(--clay-deep);
+  color: #fffdf9;
+}
+
+.blog-win-addr {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 440px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  background: var(--sunken);
+  border: 1px solid var(--line-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font: 500 11.4px/1 var(--mono);
+}
+
+.blog-win-status {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--viz-sage);
+  flex: none;
+  transition: background-color 0.2s var(--ease);
+}
+
+.blog-window.is-loading .blog-win-status {
+  background: var(--clay);
+  animation: hyPulse 1.1s ease-in-out infinite;
+}
+
+.blog-win-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blog-win-stage {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  background: var(--bg);
+  transition: height 0.34s var(--ease);
+}
+
+.blog-window.is-expanded .blog-win-stage {
+  height: clamp(680px, 82vh, 900px);
+}
+
+.blog-win-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg);
+}
+
+.blog-win-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  background: var(--raised);
+  border-top: 1px solid var(--line-soft);
+}
+
+.blog-win-hint {
+  font-size: 11.6px;
+  color: var(--muted);
+}
+
+.blog-win-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.blog-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-pill);
+  background: var(--popover);
+  color: var(--ink-soft);
+  font: 500 11.2px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.blog-quick-pill:hover {
+  color: var(--clay-deep);
+  border-color: color-mix(in oklab, var(--clay) 42%, transparent);
+}
+
+.blog-quick-pill.is-active {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: #fffdf9;
+  font-weight: 600;
+}
+
 /* === Talks, Honors & Service Bento === */
 .bento-stack {
   display: flex;
@@ -1811,6 +2070,24 @@ section[id] {
   }
   .writing-grid {
     grid-template-columns: 1fr;
+  }
+  .blog-win-bar {
+    flex-wrap: wrap;
+    padding: 9px 11px;
+  }
+  .blog-win-dots {
+    display: none;
+  }
+  .blog-win-addr {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .blog-win-stage {
+    height: 520px;
+  }
+  .blog-window.is-expanded .blog-win-stage {
+    height: 76vh;
   }
   .talk-item {
     grid-template-columns: 1fr;

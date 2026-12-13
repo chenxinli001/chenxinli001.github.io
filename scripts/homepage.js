@@ -18,6 +18,10 @@
       const dark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('cxli-theme', dark ? 'dark' : 'light'); } catch (_) {}
       syncLabel();
+      const iframe = document.getElementById('blogs-iframe');
+      try {
+        iframe?.contentDocument?.documentElement?.classList.toggle('dark', dark);
+      } catch (_) {}
     });
   }
 
@@ -409,7 +413,149 @@
     }
   }
 
-  /* 9. Click-to-Copy WeChat Pill */
+  /* 9. Embedded Independent-Page Blog Window (04 Blogs) */
+  function initBlogWindow() {
+    const win = document.getElementById('blog-window');
+    const iframe = document.getElementById('blogs-iframe');
+    if (!win || !iframe) return;
+
+    const backBtn = document.getElementById('blog-win-back');
+    const homeBtn = document.getElementById('blog-win-home');
+    const pathEl = document.getElementById('blog-win-path');
+    const expandBtn = document.getElementById('blog-win-expand');
+    const openLink = document.getElementById('blog-win-open');
+    const quickBtns = Array.from(win.querySelectorAll('.blog-quick-pill[data-blog-src]'));
+
+    const INDEX_SRC = './blogs/?embed=1';
+    const historyStack = ['/blogs/'];
+    let isNavigatingBack = false;
+
+    const normalizeBlogPath = pathname => {
+      if (!pathname) return '/blogs/';
+      return pathname.replace(/\/index\.html$/, '/');
+    };
+
+    const isBlogsIndex = pathname => {
+      const p = normalizeBlogPath(pathname);
+      return p === '/blogs/' || p === '/blogs';
+    };
+
+    const syncQuickPills = pathname => {
+      const norm = normalizeBlogPath(pathname);
+      quickBtns.forEach(btn => {
+        try {
+          const target = normalizeBlogPath(new URL(btn.dataset.blogSrc, location.href).pathname);
+          btn.classList.toggle('is-active', target === norm || (target !== '/blogs/' && norm.startsWith(target)));
+        } catch (_) {
+          btn.classList.remove('is-active');
+        }
+      });
+    };
+
+    const navigateTo = src => {
+      win.classList.add('is-loading');
+      iframe.src = src;
+    };
+
+    const syncFromFrame = () => {
+      win.classList.remove('is-loading');
+      let loc;
+      try {
+        loc = iframe.contentWindow.location;
+        // Guard against nested homepage recursion inside iframe
+        if (!loc.pathname.startsWith('/blogs')) {
+          navigateTo(INDEX_SRC);
+          return;
+        }
+      } catch (_) {
+        return;
+      }
+
+      const normPath = normalizeBlogPath(loc.pathname);
+      const onIndex = isBlogsIndex(loc.pathname);
+
+      // Sync dark/light theme & embedded class into iframe document (index & sub-articles)
+      try {
+        const doc = iframe.contentDocument;
+        if (doc && doc.documentElement) {
+          doc.documentElement.classList.toggle('dark', document.documentElement.classList.contains('dark'));
+          doc.documentElement.classList.add('is-embedded');
+          if (!onIndex) {
+            // Prevent sub-article "Chenxin Li" brand link from nesting homepage inside iframe
+            doc.querySelectorAll('a.brand-link').forEach(a => {
+              if (a.dataset.embedBound) return;
+              a.dataset.embedBound = '1';
+              a.addEventListener('click', e => {
+                e.preventDefault();
+                navigateTo(INDEX_SRC);
+              });
+            });
+            // Mark redundant "Blogs" link in sub-article topbar (outer window already has All Blogs)
+            // and style the single language toggle pill cleanly
+            doc.querySelectorAll('.topbar-links a').forEach(a => {
+              const txt = a.textContent.trim();
+              if (/^blogs$/i.test(txt)) {
+                a.classList.add('is-embed-redundant');
+              } else if (/^(中文|中文阅读|中文版|english|english version)$/i.test(txt)) {
+                a.classList.add('is-lang-switch');
+              }
+            });
+          }
+        }
+      } catch (_) {}
+
+      // Maintain clean internal history stack
+      if (isNavigatingBack) {
+        isNavigatingBack = false;
+      } else if (historyStack[historyStack.length - 1] !== loc.pathname) {
+        historyStack.push(loc.pathname);
+      }
+
+      if (pathEl) pathEl.textContent = normPath;
+      if (openLink) {
+        const cleanUrl = new URL(loc.href);
+        cleanUrl.searchParams.delete('embed');
+        openLink.href = cleanUrl.pathname + cleanUrl.search + cleanUrl.hash;
+      }
+      if (homeBtn) homeBtn.classList.toggle('is-active', onIndex);
+      if (backBtn) backBtn.disabled = onIndex && historyStack.length <= 1;
+      syncQuickPills(loc.pathname);
+    };
+
+    iframe.addEventListener('load', syncFromFrame);
+
+    homeBtn?.addEventListener('click', () => {
+      historyStack.length = 0;
+      historyStack.push('/blogs/');
+      navigateTo(INDEX_SRC);
+    });
+
+    backBtn?.addEventListener('click', () => {
+      if (historyStack.length > 1) {
+        historyStack.pop();
+        const prev = historyStack[historyStack.length - 1] || INDEX_SRC;
+        isNavigatingBack = true;
+        navigateTo(isBlogsIndex(prev) ? INDEX_SRC : prev);
+      } else {
+        navigateTo(INDEX_SRC);
+      }
+    });
+
+    expandBtn?.addEventListener('click', () => {
+      const expanded = win.classList.toggle('is-expanded');
+      expandBtn.setAttribute('aria-expanded', String(expanded));
+      expandBtn.textContent = expanded ? 'Compact' : 'Expand';
+    });
+
+    quickBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.blogSrc;
+        if (target) navigateTo(target);
+      });
+    });
+  }
+
+  /* 10. Click-to-Copy WeChat Pill */
   function initWechatCopy() {
     const btn = document.getElementById('wechat-copy');
     if (!btn) return;
@@ -450,6 +596,7 @@
     initLightbox();
     initPubFilters();
     initWritingControls();
+    initBlogWindow();
     initWechatCopy();
   });
 })();

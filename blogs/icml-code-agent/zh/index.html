@@ -14,91 +14,26 @@
   <meta property="og:description" content="Code Agent 的热，指向的是 Agent 训练任务如何被定义：可执行、可反馈、可验证、可沉淀轨迹。">
   <meta property="og:url" content="https://chenxinli001.github.io/blogs/icml-code-agent/zh/">
   <meta property="og:image" content="https://chenxinli001.github.io/blogs/icml-code-agent/assets/code-agent-icml-cover.jpg">
-  <link rel="stylesheet" href="../../blogs.css?v=20260713-icml-code-agent">
+  <link rel="stylesheet" href="../../blogs.css?v=20261213d">
   <style>
-    .icml-code-page {
-      --page: #f4efe5;
-      --surface: #fffaf0;
-      --ink: #18140f;
-      --muted: #706657;
-      --line: #dacfbf;
-      --line-strong: #bda98f;
-      --accent: #9a4f22;
-      --accent-strong: #5e2e14;
-      --accent-soft: #efe0ce;
-    }
-
-    .icml-code-page .article-shell {
-      max-width: 980px;
-    }
-
-    .icml-code-page .article-hero {
-      margin-bottom: 30px;
-      padding-bottom: 26px;
-      border-bottom: 1px solid var(--line-strong);
-    }
-
-    .icml-code-page .article-hero h1 {
-      max-width: 980px;
-      font-size: clamp(2.75rem, 7.5vw, 6.9rem);
-      line-height: 0.95;
-      letter-spacing: -0.07em;
-    }
-
-    .icml-code-page .article-subtitle {
-      max-width: 870px;
-      color: var(--ink);
-      font-size: clamp(1.24rem, 2.4vw, 1.85rem);
-      line-height: 1.42;
-    }
-
-    .icml-code-page .publication-byline {
-      margin-top: 16px;
-    }
-
-    .icml-code-page .lead-section {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      align-items: start;
-      max-width: 900px;
-      margin: 28px auto 0;
-    }
-
-    .icml-code-page .lead-section .visual-figure,
-    .icml-code-page .lead-section .thesis-snapshot {
-      margin-top: 0;
-    }
-
-    .icml-code-page .thesis-snapshot {
-      align-content: start;
-      border-radius: 2px;
-      background: rgba(255, 250, 240, 0.78);
-    }
-
-    .icml-code-page .thesis-snapshot p {
-      font-size: clamp(1.1rem, 2vw, 1.48rem);
-      line-height: 1.55;
-    }
-
     .icml-code-page .thesis-snapshot strong {
       display: inline-block;
       min-width: 3.1em;
       margin-right: 0.42em;
-      padding: 0.1em 0.58em;
-      border: 1px solid rgba(165, 80, 30, 0.28);
+      padding: 0.12em 0.56em;
+      border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
       border-radius: 999px;
-      background: rgba(165, 80, 30, 0.08);
+      background: var(--accent-soft);
       color: var(--accent);
       font-size: 0.74em;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-align: center;
-      vertical-align: 0.08em;
+      vertical-align: 0.06em;
     }
 
     .icml-code-page .article-section p > strong {
       color: inherit;
-      font-weight: 700;
+      font-weight: 650;
     }
 
     .icml-code-page .visual-figure img {
@@ -115,27 +50,28 @@
     }
 
     .icml-code-page .compact-note {
-      max-width: 900px;
-      margin: 18px auto 0;
-      padding: 16px 18px;
-      border-left: 4px solid var(--accent);
-      background: rgba(239, 224, 206, 0.62);
-      color: var(--accent-strong);
-      font-size: 1.02rem;
-      line-height: 1.8;
+      max-width: 68ch;
+      margin: 16px 0 0;
+      padding: 13px 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 14.2px;
+      line-height: 1.72;
     }
 
     .icml-code-page .reason-grid,
     .icml-code-page .player-grid,
     .icml-code-page .candidate-grid {
       display: grid;
-      max-width: 900px;
-      margin: 22px auto 28px;
-      gap: 14px;
+      max-width: 100%;
+      margin: 18px 0 22px;
+      gap: 12px;
     }
 
     .icml-code-page .reason-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .icml-code-page .player-grid {
@@ -154,10 +90,10 @@
     .icml-code-page .reason-card,
     .icml-code-page .player-card,
     .icml-code-page .candidate-card {
-      min-height: 145px;
-      padding: 18px;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 250, 240, 0.72);
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper-2);
     }
 
     .icml-code-page .signal-card strong,
@@ -165,10 +101,10 @@
     .icml-code-page .player-card strong,
     .icml-code-page .candidate-card strong {
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--ink);
-      font-size: 1.02rem;
-      line-height: 1.35;
+      font-size: 14.4px;
+      line-height: 1.38;
     }
 
     .icml-code-page .signal-card span,
@@ -177,8 +113,8 @@
     .icml-code-page .candidate-card span {
       display: block;
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.62;
+      font-size: 13.2px;
+      line-height: 1.6;
     }
 
     .icml-code-page .reason-card em {
