@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Writing | Chenxin Li</title>
-  <meta name="description" content="Bilingual essays, field notes, and agent-harness experiments by Chenxin Li.">
+  <meta name="description" content="Bilingual essays, field notes, and agent research by Chenxin Li.">
   <link rel="canonical" href="https://chenxinli001.github.io/blogs/">
-  <link rel="icon" href="../data/images/channels4_profile.jpg">
+  <link rel="icon" type="image/webp" href="../data/images/thumbs/favicon-64.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
       }
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="../css/homepage.css?v=20261213d">
+  <link rel="stylesheet" href="../css/homepage.css?v=20261213k">
 </head>
 <body>
 
@@ -59,63 +59,95 @@
   <main class="page-shell">
     <section id="blogs-top" class="blogs-hero hy-stage-item" style="--hy-delay: 0ms;">
       <h1>Writing</h1>
-      <p>Long-form essays on AI &amp; political economy, conference field notes, and hands-on agent harness experiments. Every entry is available in English and Chinese.</p>
+      <p>Four pinned pieces on coding agents, compounding intelligence, division of labor, and parametric linear-attention memory — plus five hands-on harness &amp; workflow notes. Every entry is bilingual (EN / 中文).</p>
     </section>
 
     <div class="pub-toolbar">
       <div class="pub-filters" role="group" aria-label="Filter articles">
-        <button class="filter-pill is-active" type="button" data-blog-filter="all" aria-pressed="true">All <span class="count">9</span></button>
+        <button class="filter-pill is-active" type="button" data-blog-filter="pinned" aria-pressed="true">Pinned <span class="count">4</span></button>
+        <button class="filter-pill" type="button" data-blog-filter="all" aria-pressed="false">All <span class="count">9</span></button>
         <button class="filter-pill" type="button" data-blog-filter="essay" aria-pressed="false">Long Essays <span class="count"></span></button>
-        <button class="filter-pill" type="button" data-blog-filter="note" aria-pressed="false">Field Notes &amp; Topics <span class="count"></span></button>
+        <button class="filter-pill" type="button" data-blog-filter="note" aria-pressed="false">Research &amp; Notes <span class="count"></span></button>
         <button class="filter-pill" type="button" data-blog-filter="project" aria-pressed="false">Projects &amp; Labs <span class="count"></span></button>
       </div>
       <a class="mini-link back-home-link" href="../">← Back to Personal Home</a>
     </div>
 
     <section class="writing-grid" aria-label="Blog list">
-      <article class="writing-card hy-spot" data-blog-cat="note">
+      <!-- 1. Pinned -->
+      <article class="writing-card hy-spot" data-blog-cat="note" data-pinned="true">
         <div class="writing-meta">
-          <span class="writing-tag">Field Note · Code Agents</span>
+          <div class="writing-meta-left">
+            <span class="writing-pin-badge">Pinned</span>
+            <span class="writing-tag">Field Note · Code Agents</span>
+          </div>
           <time class="writing-date" datetime="2026-07">July 2026</time>
         </div>
         <a class="writing-title" href="./icml-code-agent/">Situational Awareness from ICML: About Coding Agents</a>
         <div class="writing-title-zh" lang="zh-CN">来自 ICML 的态势感知：关于 Code Agent</div>
-        <p class="writing-desc">A field note from ICML on why Code Agent became the dense common topic, and why Code-style execution loops may become a general form for next-generation agent capability.</p>
+        <p class="writing-desc">Why Code Agent sits on both the training frontier and application surface — and why standing 15° off consensus beats the crowded center.</p>
         <div class="writing-actions">
           <a class="mini-link" href="./icml-code-agent/" hreflang="en" lang="en">Read</a>
           <a class="mini-link" href="./icml-code-agent/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="writing-card hy-spot" data-blog-cat="essay">
+      <!-- 2. Pinned -->
+      <article class="writing-card hy-spot" data-blog-cat="essay" data-pinned="true">
         <div class="writing-meta">
-          <span class="writing-tag">Long Essay · AI &amp; Growth</span>
+          <div class="writing-meta-left">
+            <span class="writing-pin-badge">Pinned</span>
+            <span class="writing-tag">Long Essay · AI &amp; Growth</span>
+          </div>
           <time class="writing-date" datetime="2026-06">June 2026</time>
         </div>
         <a class="writing-title" href="./compound-third-paradigm/index.html">The Third Paradigm of Compound Growth</a>
         <div class="writing-title-zh" lang="zh-CN">复利的第三范式</div>
-        <p class="writing-desc">A mini-book essay on capital compounding, skill compounding, and how AI tools may form a third compounding structure.</p>
+        <p class="writing-desc">Capital compounds into principal; skill compounds into people. AI introduces a third curve where intelligence feeds back into producing stronger intelligence.</p>
         <div class="writing-actions">
-          <a class="mini-link" href="./compound-third-paradigm/en/index.html" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./compound-third-paradigm/index.html" hreflang="en" lang="en">Read</a>
           <a class="mini-link" href="./compound-third-paradigm/zh/index.html" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="writing-card hy-spot" data-blog-cat="essay">
+      <!-- 3. Pinned -->
+      <article class="writing-card hy-spot" data-blog-cat="essay" data-pinned="true">
         <div class="writing-meta">
-          <span class="writing-tag">Long Essay · Agent &amp; Political Economy</span>
+          <div class="writing-meta-left">
+            <span class="writing-pin-badge">Pinned</span>
+            <span class="writing-tag">Long Essay · Political Economy</span>
+          </div>
           <time class="writing-date" datetime="2026-06-07">June 7, 2026</time>
         </div>
         <a class="writing-title" href="./division-of-labor/index.html">After Division of Labor</a>
         <div class="writing-title-zh" lang="zh-CN">分工之后</div>
-        <p class="writing-desc">A mini-book essay on how the Agent era challenges the economic intuition inherited from The Wealth of Nations.</p>
+        <p class="writing-desc">For 250 years, specialization gains beat coordination friction. When an Agent expands a single actor's radius, that inequality starts to flip.</p>
         <div class="writing-actions">
-          <a class="mini-link" href="./division-of-labor/en/index.html" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./division-of-labor/index.html" hreflang="en" lang="en">Read</a>
           <a class="mini-link" href="./division-of-labor/zh/index.html" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
 
-      <article class="writing-card hy-spot" data-blog-cat="project">
+      <!-- 4. Pinned -->
+      <article class="writing-card hy-spot" data-blog-cat="note" data-pinned="true">
+        <div class="writing-meta">
+          <div class="writing-meta-left">
+            <span class="writing-pin-badge">Pinned</span>
+            <span class="writing-tag">Research Essay · Agent Memory</span>
+          </div>
+          <time class="writing-date" datetime="2026-04-04">April 4, 2026</time>
+        </div>
+        <a class="writing-title" href="./linear-attention-memory/">Linear Attention as a Generalizable Memory Mechanism</a>
+        <div class="writing-title-zh" lang="zh-CN">Linear Attention 作为可泛化记忆机制</div>
+        <p class="writing-desc">Replacing vector databases with a parametric linear-attention memory (Kimi-Linear): +6.5% Web QA, 95% summary accuracy, and 2× context capacity on identical GPUs.</p>
+        <div class="writing-actions">
+          <a class="mini-link" href="./linear-attention-memory/" hreflang="en" lang="en">Read</a>
+          <a class="mini-link" href="./linear-attention-memory/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
+        </div>
+      </article>
+
+      <!-- 5–9. Archived / Collapsible by default -->
+      <article class="writing-card hy-spot is-hidden" data-blog-cat="project">
         <div class="writing-meta">
           <span class="writing-tag">Labs · Mobile Agents</span>
           <time class="writing-date" datetime="2026-05-26">May 26, 2026</time>
@@ -129,7 +161,7 @@
         </div>
       </article>
 
-      <article class="writing-card hy-spot" data-blog-cat="project">
+      <article class="writing-card hy-spot is-hidden" data-blog-cat="project">
         <div class="writing-meta">
           <span class="writing-tag">Project · Agent Context Infrastructure</span>
           <time class="writing-date" datetime="2026-05-21">May 21, 2026</time>
@@ -143,7 +175,7 @@
         </div>
       </article>
 
-      <article class="writing-card hy-spot" data-blog-cat="project">
+      <article class="writing-card hy-spot is-hidden" data-blog-cat="project">
         <div class="writing-meta">
           <span class="writing-tag">Project · Background Computer Use</span>
           <time class="writing-date" datetime="2026-05-21">May 21, 2026</time>
@@ -157,7 +189,7 @@
         </div>
       </article>
 
-      <article class="writing-card hy-spot" data-blog-cat="project">
+      <article class="writing-card hy-spot is-hidden" data-blog-cat="project">
         <div class="writing-meta">
           <span class="writing-tag">Project · Voice-Coding Harness</span>
           <time class="writing-date" datetime="2026-05-21">May 21, 2026</time>
@@ -171,7 +203,7 @@
         </div>
       </article>
 
-      <article class="writing-card hy-spot" data-blog-cat="note">
+      <article class="writing-card hy-spot is-hidden" data-blog-cat="note">
         <div class="writing-meta">
           <span class="writing-tag">Topic · Slides</span>
           <time class="writing-date" datetime="2026-05-11">May 11, 2026</time>
@@ -184,21 +216,11 @@
           <a class="mini-link" href="./agent-native-slide-workflows/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
         </div>
       </article>
-
-      <article class="writing-card hy-spot" data-blog-cat="note">
-        <div class="writing-meta">
-          <span class="writing-tag">Topic · Memory</span>
-          <time class="writing-date" datetime="2026-04-04">April 4, 2026</time>
-        </div>
-        <a class="writing-title" href="./linear-attention-memory/">Linear Attention as a Generalizable Memory Mechanism</a>
-        <div class="writing-title-zh" lang="zh-CN">Linear Attention 作为可泛化记忆机制</div>
-        <p class="writing-desc">A blog-format public draft on linear attention as a modular memory mechanism for agent pipelines.</p>
-        <div class="writing-actions">
-          <a class="mini-link" href="./linear-attention-memory/" hreflang="en" lang="en">Read</a>
-          <a class="mini-link" href="./linear-attention-memory/zh/" hreflang="zh-CN" lang="zh-CN">阅读</a>
-        </div>
-      </article>
     </section>
+
+    <div class="writing-expand-wrap">
+      <button id="writing-expand-btn" class="pub-expand-btn" type="button">Show all 9 writings (+5 more)</button>
+    </div>
   </main>
 
   <footer class="site-foot">
@@ -206,6 +228,6 @@
     <span><a href="../">Personal Home</a> · <a href="mailto:chenxinli@link.cuhk.edu.hk">chenxinli@link.cuhk.edu.hk</a></span>
   </footer>
 
-  <script src="../scripts/homepage.js?v=20261213d"></script>
+  <script src="../scripts/homepage.js?v=20261213k"></script>
 </body>
 </html>

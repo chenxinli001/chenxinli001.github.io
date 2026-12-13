@@ -4,133 +4,70 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Situational Awareness from ICML: About Coding Agents | Chenxin Li</title>
-  <meta name="description" content="A field note from ICML on why Code Agent became the most concrete template for training agent capabilities.">
+  <meta name="description" content="A field note from ICML on why Code Agent became the clearest trainable template for Agents — and why standing 15 degrees away from consensus is the sharper bet.">
   <link rel="canonical" href="https://chenxinli001.github.io/blogs/icml-code-agent/">
   <link rel="alternate" hreflang="en" href="https://chenxinli001.github.io/blogs/icml-code-agent/">
   <link rel="alternate" hreflang="zh-CN" href="https://chenxinli001.github.io/blogs/icml-code-agent/zh/">
   <meta name="author" content="Chenxin Li">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Situational Awareness from ICML: About Coding Agents">
-  <meta property="og:description" content="Code Agent is becoming a concrete template for agent tasks: executable, feedback-rich, verifiable, and able to leave training trajectories.">
+  <meta property="og:description" content="Code Agent sits on both the training frontier and the application surface. Here is the map from ICML Seoul.">
   <meta property="og:url" content="https://chenxinli001.github.io/blogs/icml-code-agent/">
   <meta property="og:image" content="https://chenxinli001.github.io/blogs/icml-code-agent/assets/code-agent-icml-cover.jpg">
-  <link rel="stylesheet" href="../blogs.css?v=20261213d">
+  <link rel="stylesheet" href="../blogs.css?v=20261213e">
   <style>
-    .icml-code-page .thesis-snapshot strong {
-      display: inline-block;
-      min-width: 3.1em;
-      margin-right: 0.42em;
-      padding: 0.12em 0.56em;
-      border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.74em;
-      letter-spacing: 0.06em;
-      text-align: center;
-      vertical-align: 0.06em;
-    }
-
-    .icml-code-page .article-section p > strong {
-      color: inherit;
-      font-weight: 650;
-    }
-
-    .icml-code-page .visual-figure img {
-      object-fit: cover;
-    }
-
-    .icml-code-page .hero-cover img {
-      aspect-ratio: 3 / 2;
-    }
-
-    .icml-code-page .conference-photo img {
-      aspect-ratio: 16 / 9;
-      object-position: center;
-    }
-
-    .icml-code-page .compact-note {
-      max-width: 68ch;
-      margin: 16px 0 0;
-      padding: 13px 16px;
-      border-left: 3px solid var(--accent);
-      border-radius: 0 12px 12px 0;
-      background: var(--accent-soft);
-      color: var(--ink);
-      font-size: 14.2px;
-      line-height: 1.72;
-    }
+    .icml-code-page .visual-figure img { object-fit: cover; }
+    .icml-code-page .hero-cover img { aspect-ratio: 3 / 2; }
+    .icml-code-page .conference-photo img { aspect-ratio: 16 / 9; object-position: center; }
 
     .icml-code-page .reason-grid,
-    .icml-code-page .player-grid,
     .icml-code-page .candidate-grid {
       display: grid;
-      max-width: 100%;
-      margin: 18px 0 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+      margin: 18px 0 22px;
     }
 
-    .icml-code-page .reason-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .icml-code-page .candidate-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-    .icml-code-page .player-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .icml-code-page .candidate-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .icml-code-page .candidate-card:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
-
-    .icml-code-page .signal-card,
     .icml-code-page .reason-card,
-    .icml-code-page .player-card,
     .icml-code-page .candidate-card {
-      padding: 14px 16px;
+      padding: 15px 16px;
       border: 1px solid var(--line);
       border-radius: 12px;
       background: var(--paper-2);
     }
 
-    .icml-code-page .signal-card strong,
+    .icml-code-page .reason-card em {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-family: var(--mono-font);
+      color: var(--op-clay);
+      font-style: normal;
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+    }
+
     .icml-code-page .reason-card strong,
-    .icml-code-page .player-card strong,
     .icml-code-page .candidate-card strong {
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--ink);
-      font-size: 14.4px;
+      font-size: 14.5px;
       line-height: 1.38;
     }
 
-    .icml-code-page .signal-card span,
     .icml-code-page .reason-card span,
-    .icml-code-page .player-card span,
     .icml-code-page .candidate-card span {
       display: block;
       color: var(--muted);
-      font-size: 13.2px;
-      line-height: 1.6;
-    }
-
-    .icml-code-page .reason-card em {
-      display: inline-block;
-      margin-bottom: 10px;
-      color: var(--accent);
-      font-style: normal;
-      font-size: 0.78rem;
-      font-weight: 750;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 13.3px;
+      line-height: 1.62;
     }
 
     .icml-code-page .observation-list {
-      max-width: 900px;
-      margin: 24px auto 28px;
+      margin: 18px 0 24px;
       padding: 0;
       border-top: 1px solid var(--line);
       list-style: none;
@@ -139,7 +76,7 @@
 
     .icml-code-page .observation-list li {
       position: relative;
-      padding: 18px 0 18px 64px;
+      padding: 15px 0 15px 52px;
       border-bottom: 1px solid var(--line);
       counter-increment: observations;
     }
@@ -147,135 +84,49 @@
     .icml-code-page .observation-list li::before {
       content: counter(observations, decimal-leading-zero);
       position: absolute;
-      top: 20px;
+      top: 17px;
       left: 0;
-      color: var(--accent);
-      font-size: 0.82rem;
+      font-family: var(--mono-font);
+      color: var(--op-clay);
+      font-size: 0.8rem;
       font-weight: 760;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
 
     .icml-code-page .observation-list strong {
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: var(--ink);
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       line-height: 1.35;
     }
 
     .icml-code-page .observation-list span {
       display: block;
       color: var(--muted);
-      line-height: 1.72;
-    }
-
-    .icml-code-page .reason-deep-dive {
-      display: grid;
-      max-width: 900px;
-      margin: 10px auto 30px;
-      gap: 22px;
-    }
-
-    .icml-code-page .reason-block {
-      padding: 0;
-    }
-
-    .icml-code-page .reason-block h3 {
-      margin: 0 0 14px;
-      padding: 10px 0 10px 18px;
-      border-left: 4px solid var(--accent);
-      color: var(--accent-strong);
-      font-size: clamp(1.18rem, 2vw, 1.48rem);
-      line-height: 1.35;
-    }
-
-    .icml-code-page .reason-block p {
-      margin: 12px 0 0;
+      font-size: 13.8px;
+      line-height: 1.68;
     }
 
     .icml-code-page .loop-figure svg,
-    .icml-code-page .lane-figure svg {
-      overflow: visible;
-    }
-
+    .icml-code-page .lane-figure svg { overflow: visible; }
     .icml-code-page .loop-figure .label,
-    .icml-code-page .lane-figure .label {
-      font-size: 15px;
-      font-weight: 720;
-    }
-
+    .icml-code-page .lane-figure .label { font-size: 15px; font-weight: 720; }
     .icml-code-page .loop-figure .detail,
-    .icml-code-page .lane-figure .detail {
-      fill: var(--muted);
-      font-size: 12px;
-      font-weight: 520;
-    }
-
+    .icml-code-page .lane-figure .detail { fill: var(--muted); font-size: 12px; font-weight: 520; }
     .icml-code-page .loop-figure .soft,
-    .icml-code-page .lane-figure .soft {
-      fill: #f7ead7;
-      stroke: var(--accent);
-    }
+    .icml-code-page .lane-figure .soft { fill: #f7ead7; stroke: var(--accent); }
+    :root.dark .icml-code-page .loop-figure .soft,
+    :root.dark .icml-code-page .lane-figure .soft { fill: rgba(235, 137, 102, 0.14); }
+    .icml-code-page .axis-line { stroke: var(--accent-strong); stroke-width: 2; stroke-linecap: round; }
+    .icml-code-page .axis-title { fill: var(--accent-strong); font-size: 18px; font-weight: 760; }
+    .icml-code-page .axis-caption { fill: var(--muted); font-size: 13px; font-weight: 560; }
+    .icml-code-page .target-zone { fill: rgba(154, 79, 34, 0.14); stroke: var(--accent); stroke-width: 2; }
+    .icml-code-page .target-label { fill: var(--accent-strong); font-size: 16px; font-weight: 780; }
 
-    .icml-code-page .lane-label {
-      fill: var(--accent-strong);
-      font-size: 18px;
-      font-weight: 760;
-    }
-
-    .icml-code-page .axis-line {
-      stroke: var(--accent-strong);
-      stroke-width: 2;
-      stroke-linecap: round;
-    }
-
-    .icml-code-page .axis-title {
-      fill: var(--accent-strong);
-      font-size: 18px;
-      font-weight: 760;
-    }
-
-    .icml-code-page .axis-caption,
-    .icml-code-page .quadrant-label {
-      fill: var(--muted);
-      font-size: 13px;
-      font-weight: 560;
-    }
-
-    .icml-code-page .target-zone {
-      fill: rgba(154, 79, 34, 0.14);
-      stroke: var(--accent);
-      stroke-width: 2;
-    }
-
-    .icml-code-page .target-label {
-      fill: var(--accent-strong);
-      font-size: 16px;
-      font-weight: 780;
-    }
-
-    .icml-code-page .source-list {
-      max-width: 900px;
-      margin: 22px auto 0;
-      padding: 16px 18px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.75;
-    }
-
-    .icml-code-page .source-list a {
-      color: var(--accent-strong);
-    }
-
-    @media (max-width: 900px) {
-      .icml-code-page .lead-section,
+    @media (max-width: 760px) {
       .icml-code-page .reason-grid,
-        .icml-code-page .player-grid,
-      .icml-code-page .candidate-grid {
-        grid-template-columns: 1fr;
-      }
+      .icml-code-page .candidate-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -288,21 +139,48 @@
 
     <article class="article-shell">
       <header class="article-hero">
+        <div class="eyebrow-row">
+          <span class="eyebrow">Field Note · ICML Seoul</span>
+          <a class="language-pill" href="./zh/">中文阅读</a>
+        </div>
         <h1>Situational Awareness from ICML: About Coding Agents</h1>
-        <p class="article-subtitle">Why did Code Agent become the center of this round of Agent discussion? The deeper question is how the Agent era defines trainable tasks.</p>
+        <p class="article-subtitle">Why Code Agent became the clearest template in the room — and how to read the next move.</p>
         <p class="publication-byline">Chenxin Li · July 2026</p>
       </header>
 
+      <!-- OnePage Brief -->
       <section class="article-section lead-section" id="start">
-        <div class="thesis-snapshot" aria-label="Core thesis">
-          <p><strong>Consensus</strong> The consensus around Code Agent feels unusually concentrated and concrete: among specialized-task agents, it has both a high commercial ceiling and a high chance of being trainable.</p>
-          <p><strong>Map</strong> Agent tasks are moving into a training-frontier / application-surface pattern. On the training frontier, the question is whether a task can raise the intelligence ceiling of models. On the application surface, the question is whether it has real economic value, business value, and a business loop. Code Agent currently touches both.</p>
-          <p><strong>Training frontier</strong> A task worth training on, and worth using to lift the model's Agent capability, needs at least two properties: it must be long-horizon, and it must be easy to verify.</p>
-          <p><strong>Application surface</strong> A task domain worth deploying into usually needs real demand, clear economic value, and an accessible tool or workflow surface. Ideally, it can also be shaped into a Code-like environment where the Agent can act, observe, verify, and replay.</p>
-          <p><strong>Path</strong> The next step is to watch two lines at once: on the training frontier, keep looking for new scalable training fields; on the application surface, reshape more high-value tasks into Code-like environments.</p>
+        <div class="op-brief" aria-label="One-page summary">
+          <div class="op-brief-head">
+            <span class="op-brief-kicker">Situational Map · One-Page Brief</span>
+            <span class="op-brief-sub">Two Axes + One Bet</span>
+          </div>
+          <div class="op-kpis">
+            <div class="op-kpi">
+              <span class="op-kpi-val">Axis 1</span>
+              <span class="op-kpi-label">Training Frontier</span>
+              <span class="op-kpi-note">Long-horizon + cheap, hard verifier</span>
+            </div>
+            <div class="op-kpi is-teal">
+              <span class="op-kpi-val">Axis 2</span>
+              <span class="op-kpi-label">Application Surface</span>
+              <span class="op-kpi-note">Real budget + Code-like env loop</span>
+            </div>
+            <div class="op-kpi is-amber">
+              <span class="op-kpi-val">15°</span>
+              <span class="op-kpi-label">Off Consensus</span>
+              <span class="op-kpi-note">Inherit Code's loop, own a new domain</span>
+            </div>
+          </div>
+          <div class="op-points">
+            <p class="op-point"><span class="op-pill">Signal</span><span>At ICML Seoul, nearly every hallway thread — RL, evals, infra, quant — kept looping back to <span class="em-term">Code Agent</span>. Not out of hype, but because the ROI math and training signal are both unusually concrete.</span></p>
+            <p class="op-point"><span class="op-pill is-teal">Structure</span><span><span class="em-claim">Code is rare because it sits on both axes at once:</span> a thick commercial surface (<span class="em-teal">SWE, quant, infra</span>) and a scalable RL training field (<span class="em-clay">long-horizon + hard verifiers</span>).</span></p>
+            <p class="op-point"><span class="op-pill is-amber">Strategy</span><span>Don't crowd the center of generic SWE benchmarks. Stand <span class="em-num is-amber">15°</span> off consensus: reshape a domain with unique toolchains or verifiers into a <span class="em-term">Code-like environment</span>.</span></p>
+          </div>
         </div>
+
         <figure class="visual-figure generated-image-figure hero-cover">
-          <figcaption>Figure 1: the basic Code Agent loop: understand the task, change code, run feedback, and enter the next iteration.</figcaption>
+          <figcaption>Figure 1: The Code Agent work loop — read state, edit, run verifier, recover, and keep the trajectory.</figcaption>
           <img src="./assets/code-agent-icml-cover.jpg" alt="ICML conference hall with researchers discussing code agents around laptops showing repositories, tests and debugging loops" loading="eager">
         </figure>
       </section>
@@ -310,145 +188,125 @@
       <section class="article-section publication-toc" aria-label="Table of contents">
         <h2>Reading route</h2>
         <ol class="toc-list">
-          <li><a href="#signal"><span>01</span> Code Agents at ICML: unusually concentrated consensus</a></li>
-          <li><a href="#why"><span>02</span> The training frontier and application surface of Agent tasks</a></li>
-          <li><a href="#shape"><span>03</span> Code sits on both the training frontier and application surface</a></li>
-          <li><a href="#players"><span>04</span> New application surfaces are growing out of Code</a></li>
-          <li><a href="#future-horizontal"><span>05</span> Situational Awareness (I): more tasks joining the Code Agent application surface</a></li>
-          <li><a href="#future-vertical"><span>06</span> Situational Awareness (II): today's application surfaces may become tomorrow's training frontiers</a></li>
-          <li><a href="#strategy"><span>07</span> Competitive strategy: stand 15 degrees away from consensus</a></li>
+          <li><a href="#signal"><span>01</span> The Seoul Hallway Signal: Unusual Certainty Around Code</a></li>
+          <li><a href="#why"><span>02</span> The Two-Axis Map: Training Frontier vs. Application Surface</a></li>
+          <li><a href="#four-layers"><span>03</span> Why Code Works — Four Structural Layers</a></li>
+          <li><a href="#spillover"><span>04</span> Five Domains Growing Out of Code's Format</a></li>
+          <li><a href="#upgrade"><span>05</span> Which Application Surfaces Can Graduate into Training Frontiers?</a></li>
+          <li><a href="#strategy"><span>06</span> Competitive Strategy: Stand 15° Off Consensus</a></li>
         </ol>
       </section>
 
       <section class="article-section" id="signal">
-        <h2>Code Agents at ICML: unusually concentrated consensus</h2>
-        <p>Seoul in July was hot. The air had a damp coastal smell, mixed with conference-room air conditioning and coffee. Inside the ICML hall, people moved from the poster area into the corridors, then back to small tables that looked temporarily assembled for one more conversation. Some people were explaining evals over laptops. Some were drawing RL pipelines on whiteboards. Some were standing near the escalators, trying an unfinished thought on someone they had just met.</p>
-        <p><strong>Inside that noise, one signal became clearer: the conversation kept returning to Code.</strong> Developer-tool teams were talking about Code Agents. Model companies were talking about Code RL. Conversations about model capability, evaluation, infra, quant and finance workflows, and research automation all tended to land on the same question: if we want to train a specialized Agent that can actually do work, is Code the most certain entry point right now?</p>
-        <p>This degree of certainty feels rare. Over the past two years, many Agent narratives were large: universal assistants, AI employees, automated companies. <strong>In real conversations, people cared about a more basic question: can it create value reliably inside one task domain first?</strong> Code Agent feels grounded here. Software engineering is already high-value work. Quant, finance, enterprise infra, and internal toolchains are full of code and glue workflows. If a specialized Code Agent works reliably, it becomes productivity directly.</p>
-        <p>One conversation with someone from a quant firm stayed with me. He said his boss was entering the space very directly because the current stage has an unusually clear path from spending to profit coverage: how much to invest, how quickly the cost can be covered, and whether the output can turn into profit. Many Agent stories still sit at the level of vision. Code is closer to production systems, research workflows, and trading infra. <strong>Once part of the engineering, research, debugging, and maintenance chain can be automated reliably, the math becomes visible, and money and teams move faster.</strong></p>
+        <h2>01 · The Seoul Hallway Signal: Unusual Certainty Around Code</h2>
+        <p>Seoul in July was humid — damp coastal air colliding with hall AC and stale conference coffee. Between poster rows and borrowed corridor tables, people were debugging evals on laptops and sketching RL pipelines on whiteboards. <span class="em-claim">Inside all that noise, one thread kept recurring: Code.</span></p>
+        <p>Dev-tool builders talked about <span class="em-term">Code Agents</span>. Model labs talked about <span class="em-term">Code RL</span>. Even conversations starting from infra, quant trading, or research automation landed on the same question: if you want a specialized Agent that actually ships work today, is Code the only bet with real certainty?</p>
+        <p>One quant engineer summed it up bluntly: his boss was funding this aggressively because <span class="em-teal">the payback math is finally visible</span> — spend \(X\), automate a slice of research, debugging, and maintenance glue, cover cost in months, and see profit directly. Most "AI employee" narratives still float at vision altitude. Code sits right on top of production systems.</p>
+
         <figure class="visual-figure generated-image-figure conference-photo">
-          <figcaption>Figure 2: at ICML, Code, Agent, evaluation, and training environments kept crossing in hallway conversations.</figcaption>
+          <figcaption>Figure 2: Across ICML corridors, Code, Agent evals, and RL environments kept converging on the same concrete template.</figcaption>
           <img src="./assets/seoul-conference-atmosphere.jpg" alt="Conference atmosphere in Seoul with researchers and laptops" loading="lazy">
         </figure>
-        <p>What I heard at ICML was a kind of convergence. <strong>Many previously scattered routes are beginning to recognize Code Agent as a sufficiently concrete task template.</strong> It has commercial value and training value. It does real work and leaves trajectories. It serves a clear task domain and also pressures models to develop long-horizon execution capability.</p>
-        <p>New tasks are also growing along the capability surface of Code Agent. Cybersecurity, EDA and circuit design, science and research tasks, biopharma, and Auto Research are all trying to organize their work into executable, verifiable, replayable forms. For now they look like application surfaces. <strong>If the tasks become long enough and the feedback becomes clear enough, some of them may grow into new training frontiers.</strong> The important part of Code's heat is that it gives people a more concrete picture of what an Agent task should look like.</p>
+
+        <p>What stood out wasn't just heat — it was <span class="em-serif">convergence</span>. Scattered Agent lines finally have a shared picture of what a real Agent task looks like: <span class="em-clay">executable, stateful, verifiable, and trajectory-producing</span>.</p>
       </section>
 
       <section class="article-section" id="why">
-        <h2>The training frontier and application surface of Agent tasks</h2>
-        <p>I now find it more useful to view Agent tasks through a training-frontier / application-surface frame. The training frontier asks about the model intelligence ceiling: can this task continuously train long-horizon execution, tool use, state tracking, error recovery, and verification awareness? The application surface asks about economic value and task depth: does this domain have real demand, real budgets, real workflows, and a path to sustained productivity?</p>
-        <p><strong>Code is special because it stands on both sides.</strong> On the application surface, software engineering, quant, finance, and enterprise infra all contain real high-value tasks. On the training frontier, Code is also verifiable, long-horizon, feedback-rich, and scalable as a training environment. Its application value and training value are both strong.</p>
-        <div class="reason-grid" aria-label="Four reasons">
-          <div class="reason-card"><em>01</em><strong>Real task distribution</strong><span>Issues, tests, migrations, refactors, debugging, and maintenance keep happening. The tasks do not stop at a few benchmark problems.</span></div>
-          <div class="reason-card"><em>02</em><strong>Dense and cheap feedback</strong><span>Lint, type checks, compile errors, unit tests, runtime errors, CI, and diff review all provide local feedback.</span></div>
-          <div class="reason-card"><em>03</em><strong>Naturally long-horizon</strong><span>Real coding tasks require reading the repo, finding files, making cross-file changes, running tests, debugging, and revising.</span></div>
-          <div class="reason-card"><em>04</em><strong>Reusable task template</strong><span>Many Agent tasks can be reshaped into CoT / Code-like forms and become compatible with Code's execution template.</span></div>
+        <h2>02 · The Two-Axis Map: Training Frontier vs. Application Surface</h2>
+        <p>The cleanest way I found to sort every Agent pitch at ICML is a two-axis lens:</p>
+
+        <div class="op-compare" aria-label="Training Frontier vs Application Surface">
+          <div class="op-col">
+            <span class="op-col-tag">Vertical Axis · Model Ceiling</span>
+            <h4>Training Frontier</h4>
+            <p>Does this task push the model's core intelligence ceiling? Requires <span class="em-clay">long-horizon chains</span> + <span class="em-clay">cheap, hard verifiers</span> so failure turns directly into RL signal.</p>
+          </div>
+          <div class="op-col is-teal">
+            <span class="op-col-tag">Horizontal Axis · Economic Value</span>
+            <h4>Application Surface</h4>
+            <p>Does this domain have <span class="em-teal">real budgets, daily frequency, and operable tools</span>? Can loose workflows be reshaped into a <span class="em-term">Code-like environment</span>?</p>
+          </div>
         </div>
-        <div class="reason-deep-dive" aria-label="Four reasons in depth">
-          <div class="reason-block">
-            <h3>Layer 1: the tasks are real, and there are many of them</h3>
-            <p>A training field without real economic value will struggle to produce enough complex, realistic tasks over time. Software engineering is the opposite. Companies deal with issues, migrations, tests, refactors, debugging, integrations, deployment, code review, and system maintenance every day. These tasks already exist in production, with natural demand and cost.</p>
-            <p>This matters. Agent training needs a task distribution; a handful of nice examples is not enough. <strong>Code's advantage is that the distribution already exists, and the tasks carry cost, context, and historical constraints.</strong> Quant, finance, enterprise software, data platforms, and internal infra also contain large volumes of business code and glue code. Code therefore connects directly to how organizations operate, not just to open-source repo puzzles.</p>
-          </div>
 
-          <div class="reason-block">
-            <h3>Layer 2: the feedback is dense and cheap</h3>
-            <p>After an Agent takes an action, it needs reliable feedback. Many real-world tasks have slow, expensive, vague feedback. A strategy report may take months to prove useful. A sales action depends on customer response. Even GUI automation often receives only a sparse success or failure signal.</p>
-            <p><strong>Code has unusually dense feedback.</strong> Lint, type checks, compile errors, unit tests, runtime errors, CI, diff review, and benchmark regressions all tell the Agent where it went wrong, how specific the failure is, and where the next repair might go. Most of this feedback already exists in engineering systems. We do not need to invent an evaluation mechanism from scratch.</p>
-            <p>Training can consume this feedback directly. It can become reward, trajectory data, repair data, or a diagnostic lens for whether the model is stuck at localization, modification, verification, or recovery. For an Agent, dense feedback makes it easier to turn one failure into the next action instead of receiving a single vague wrong answer.</p>
-          </div>
+        <p>Most hyped Agent ideas pass only one axis. Some have obvious budgets but fuzzy feedback (strategy decks, enterprise sales); others have neat benchmarks but zero production pull. <span class="em-claim">Code's rare power is occupying the top-right intersection of both axes at once.</span></p>
+      </section>
 
-          <div class="reason-block">
-            <h3>Layer 3: real tasks are naturally long-horizon</h3>
-            <p><strong>Many Agent capabilities do not naturally appear in single-turn chat.</strong> Context selection, plan adjustment, tool calling, error recovery, state tracking, and verification awareness only become visible in long-chain tasks. Real software engineering has exactly this shape: read the issue, understand the repo, locate the files, modify across files, run tests, follow the error back, and check whether other paths broke.</p>
-            <p>Traditional code completion cares about the next token or the next function. Code Agent cares about a changing work state. It needs to know what it changed, why it changed it, what to verify next, and how to roll back or try another direction after failure. This is closer to an executor than a question-answering model.</p>
-            <p>The meaning of Code Agent is that it gives the model a complex, verifiable environment where it can fail, recover, and revise repeatedly. The more realistic that environment becomes, the more pressure it places on the long-horizon execution capabilities Agents need.</p>
-          </div>
+      <section class="article-section" id="four-layers">
+        <h2>03 · Why Code Works — Four Structural Layers</h2>
+        <div class="reason-grid" aria-label="Four structural reasons">
+          <div class="reason-card"><em>01 · Distribution</em><strong>Real, nonstop task supply</strong><span>Production issues, migrations, refactors, and glue code happen every day — not just curated puzzles.</span></div>
+          <div class="reason-card"><em>02 · Feedback</em><strong>Dense, practically free verifiers</strong><span>Compilers, linters, type checkers, unit tests, CI, and diffs already exist in every repo.</span></div>
+          <div class="reason-card"><em>03 · Horizon</em><strong>Naturally multi-step</strong><span>Reading repos, editing across files, reading stack traces, and rolling back expose true execution skill.</span></div>
+          <div class="reason-card"><em>04 · Abstraction</em><strong>Universal digital middle layer</strong><span>MCP, GUI schemas, and tool-driven vision all snap cleanly into a Code-style execution loop.</span></div>
+        </div>
 
-          <div class="reason-block">
-            <h3>Layer 4: Code is the most general Agent and environment template</h3>
-            <p>Code is general because many Agent actions can already be code-shaped. This does not mean every task must end as Python. MCP / Tool Use is one example: once external systems are wrapped as typed tools, the Agent can call calendars, databases, browsers, internal systems, and business APIs in a way that resembles writing code. GUI is similar. Clicks, typing, dragging, and reading page state look like interface operations, but once they become action schemas, UI state, and replay traces, they can enter a Code-style loop.</p>
-            <p>Vision tasks show the same tendency. Many vision problems can be organized through detection, cropping, OCR, coordinate localization, tool calling, and verification. Kimi's zero-vision style is one example of this broader direction: break a vision problem into executable steps and let the model use code and tools to process visual information, instead of compressing visual understanding into one end-to-end answer.</p>
-            <p><strong>At a deeper level, the digital world's environments are built with code.</strong> Websites, apps, databases, document systems, trading systems, experiment platforms, and enterprise workflows are all states, interfaces, and rules defined by software. When an Agent enters these environments, the natural middle layer is often still Code: use code to call tools, read state, change the world, and verify the result through code or rules.</p>
-            <p><strong>Code Agent therefore leaves behind an Agent task template and an environment template.</strong> A task enters an operable digital environment. The Agent changes state through actions. A verifier judges the result. The trajectory is kept for future training. Any task domain that can organize itself into this template will be easier to connect to the next stage of Agent capability.</p>
-              <figure class="visual-figure loop-figure">
-                <figcaption>Figure 3: Code-style Agent loop: a task enters a digital environment; the Agent calls tools, operates interfaces, processes visual information, and leaves replayable trajectories.</figcaption>
-                <svg viewBox="0 0 980 430" role="img" aria-label="Code-style Agent loop diagram">
-                  <defs>
-                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#5e2e14"></path></marker>
-                  </defs>
-                  <rect x="28" y="52" width="168" height="86" rx="8"></rect>
-                  <text x="112" y="88" text-anchor="middle" class="label">Task / Goal</text>
-                  <text x="112" y="114" text-anchor="middle" class="detail">goal, constraints, context</text>
+        <p><span class="em-clay">1) Real supply with real constraints.</span> You cannot train a capable Agent on fifty toy puzzles. Software, quant, and internal infra naturally supply millions of messy tasks carrying legacy constraints, dependencies, and real financial stakes.</p>
+        <p><span class="em-clay">2) Feedback is already built into the room.</span> A strategy memo takes quarters to judge; even GUI automation often gives only a sparse pass/fail bit. Code hands back exact line numbers, stack traces, and failing assertions in milliseconds — turning every mistake into actionable repair signal and diagnostic trajectory data.</p>
+        <p><span class="em-clay">3) Single-turn chat never grows execution muscle.</span> Planning, state tracking, rollback, and verification awareness only show up when the world changes underneath you. Code completion predicts the next function; a <span class="em-term">Code Agent</span> manages a live, mutating work site.</p>
+        <p><span class="em-teal">4) Code is the digital world's native outer shell.</span> Websites, databases, trading engines, and lab pipelines are already defined in code. Wrapping external systems as typed <span class="em-term">MCP</span> tools, turning GUI clicks into replayable action schemas, or decomposing vision into code-driven crop/OCR/verify steps (like <span class="em-term">Kimi's zero-vision</span> approach) all converge on one loop:</p>
 
-                  <rect x="272" y="52" width="176" height="86" rx="8" class="soft"></rect>
-                  <text x="360" y="88" text-anchor="middle" class="label">Digital Env</text>
-                  <text x="360" y="114" text-anchor="middle" class="detail">tools, UI, state</text>
+        <figure class="visual-figure loop-figure">
+          <figcaption>Figure 3: The Code-style Agent loop — task, digital environment, typed actions, verifier, and replayable trajectories.</figcaption>
+          <svg viewBox="0 0 980 430" role="img" aria-label="Code-style Agent loop diagram">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#5e2e14"></path></marker>
+            </defs>
+            <rect x="28" y="52" width="168" height="86" rx="8"></rect>
+            <text x="112" y="88" text-anchor="middle" class="label">Task / Goal</text>
+            <text x="112" y="114" text-anchor="middle" class="detail">goal, constraints, context</text>
 
-                  <rect x="524" y="52" width="176" height="86" rx="8"></rect>
-                  <text x="612" y="88" text-anchor="middle" class="label">Agent Action</text>
-                  <text x="612" y="114" text-anchor="middle" class="detail">MCP, GUI, vision tools</text>
+            <rect x="272" y="52" width="176" height="86" rx="8" class="soft"></rect>
+            <text x="360" y="88" text-anchor="middle" class="label">Digital Env</text>
+            <text x="360" y="114" text-anchor="middle" class="detail">tools, UI, state</text>
 
-                  <rect x="776" y="52" width="176" height="86" rx="8" class="soft"></rect>
-                  <text x="864" y="88" text-anchor="middle" class="label">Verifier</text>
-                  <text x="864" y="114" text-anchor="middle" class="detail">tests, metrics, replay, rules</text>
+            <rect x="524" y="52" width="176" height="86" rx="8"></rect>
+            <text x="612" y="88" text-anchor="middle" class="label">Agent Action</text>
+            <text x="612" y="114" text-anchor="middle" class="detail">MCP, GUI, vision tools</text>
 
-                  <path d="M196 95 H268" class="flow-line" marker-end="url(#arrow)"></path>
-                  <path d="M448 95 H520" class="flow-line" marker-end="url(#arrow)"></path>
-                  <path d="M700 95 H772" class="flow-line" marker-end="url(#arrow)"></path>
-                  <path d="M864 138 C864 214 612 214 612 142" class="flow-line" marker-end="url(#arrow)"></path>
+            <rect x="776" y="52" width="176" height="86" rx="8" class="soft"></rect>
+            <text x="864" y="88" text-anchor="middle" class="label">Verifier</text>
+            <text x="864" y="114" text-anchor="middle" class="detail">tests, metrics, replay, rules</text>
 
-                  <rect x="174" y="260" width="210" height="96" rx="8"></rect>
-                  <text x="279" y="298" text-anchor="middle" class="label">State Change</text>
-                  <text x="279" y="324" text-anchor="middle" class="detail">world state is changed</text>
+            <path d="M196 95 H268" class="flow-line" marker-end="url(#arrow)"></path>
+            <path d="M448 95 H520" class="flow-line" marker-end="url(#arrow)"></path>
+            <path d="M700 95 H772" class="flow-line" marker-end="url(#arrow)"></path>
+            <path d="M864 138 C864 214 612 214 612 142" class="flow-line" marker-end="url(#arrow)"></path>
 
-                  <rect x="594" y="260" width="210" height="96" rx="8" class="soft"></rect>
-                  <text x="699" y="298" text-anchor="middle" class="label">Trajectory Data</text>
-                  <text x="699" y="324" text-anchor="middle" class="detail">action, observation, failure, repair</text>
+            <rect x="174" y="260" width="210" height="96" rx="8"></rect>
+            <text x="279" y="298" text-anchor="middle" class="label">State Change</text>
+            <text x="279" y="324" text-anchor="middle" class="detail">world state is changed</text>
 
-                  <path d="M784 138 C790 204 740 230 704 258" class="flow-line" marker-end="url(#arrow)"></path>
-                  <path d="M612 138 C610 202 440 248 386 292" class="flow-line" marker-end="url(#arrow)"></path>
-                  <path d="M384 306 H590" class="flow-line" marker-end="url(#arrow)"></path>
-                  <path d="M699 260 C640 212 488 192 370 140" class="flow-line" marker-end="url(#arrow)"></path>
-                </svg>
-              </figure>
-            <p>There is an analogy to the LM era. LLMs unified many tasks because writing, translation, summarization, Q&A, and reasoning could be compressed into token prediction and chat interaction. The Agent era also needs a shared outer form. The most mature one today is the executable work loop that Code provides: task, environment, action, verification, and trajectory inside one cycle.</p>
-          </div>
+            <rect x="594" y="260" width="210" height="96" rx="8" class="soft"></rect>
+            <text x="699" y="298" text-anchor="middle" class="label">Trajectory Data</text>
+            <text x="699" y="324" text-anchor="middle" class="detail">action, observation, failure, repair</text>
+
+            <path d="M784 138 C790 204 740 230 704 258" class="flow-line" marker-end="url(#arrow)"></path>
+            <path d="M612 138 C610 202 440 248 386 292" class="flow-line" marker-end="url(#arrow)"></path>
+            <path d="M384 306 H590" class="flow-line" marker-end="url(#arrow)"></path>
+            <path d="M699 260 C640 212 488 192 370 140" class="flow-line" marker-end="url(#arrow)"></path>
+          </svg>
+        </figure>
+
+        <div class="op-callout is-teal">
+          <span class="op-callout-kicker">The LM-Era Analogy</span>
+          <p>LLMs unified writing, translation, and QA by compressing them into <span class="em-term">next-token chat</span>. The Agent era is converging on its own shared shell: <span class="em-claim">task &rarr; operable environment &rarr; typed action &rarr; hard verifier &rarr; saved trajectory</span>.</p>
         </div>
       </section>
 
-      <section class="article-section" id="shape">
-        <h2>Code sits on both the training frontier and application surface</h2>
-        <p>The most interesting thing about Code is that it stands in both places. As a training frontier, it is an environment for training Agent capabilities. As an application surface, it is a real, expensive, frequent production task domain. That is why people in different ICML conversations kept returning to Code: it explains both training and business.</p>
-        <p>Start with the training frontier. A good training field needs to be long-horizon and easy to verify. Code is strong on both. Real tasks require reading the repo, understanding context, modifying across files, running tests, debugging, rolling back, and checking whether other paths broke. Every step tests planning, state tracking, tool use, and error recovery. A model will not reliably grow these capabilities through single-turn chat. In an engineering environment, it has to act and revise itself through feedback.</p>
-        <p>This is why Code is attractive for training. It gives the model a changing work site. Which files did the Agent change today, why did it change them, why did the tests fail, should the next step be dependency repair, logic repair, or rollback? All of this becomes trajectory. For training, this is more valuable than a final score because the intermediate process shows where the model is stuck.</p>
-        <p>The application surface is just as important. Code is a thick commercial task domain. Software engineering, quant, finance, enterprise infra, data platforms, and research toolchains all involve reading code, changing code, debugging systems, connecting tools, and maintaining workflows. These jobs already happen inside organizations, and organizations already pay to solve them. If a Code Agent can reliably absorb part of this work, the value is direct.</p>
-        <p><strong>So Code occupies a rare position.</strong> It can become a training field for Agent capability, and it can cover real production workflows as an application surface. Many directions can answer only one side: commercial value may be clear but the training signal is weak, or evaluation may be clear but the task is far from production. Code currently answers both sides, which is why it became the most concentrated consensus in this round of Agent discussion.</p>
-      </section>
+      <section class="article-section" id="spillover">
+        <h2>04 · Five Domains Growing Out of Code's Format</h2>
+        <p>The fastest near-term heat is horizontal: domains aren't just slapping a chatbot on top of industry jargon — they are <span class="em-teal">rebuilding loose workflows into executable, replayable environments</span>. Five spillovers showed up repeatedly at ICML:</p>
 
-      <section class="article-section" id="players">
-        <h2>New application surfaces are growing out of Code</h2>
-        <p>The application-surface change is also visible. Many tasks are learning Code's way of organizing work. They are taking loose business processes and reshaping them into something more like engineering tasks: an environment, tools, intermediate state, result checks, and repair paths after failure. <strong>This shift matters more than placing a chatbot on top of an industry.</strong></p>
-        <p>The spillover I saw most clearly falls into several groups. First is Auto Research: people are trying to break research into executable, traceable, verifiable Agent workflows. Second is Cyber: security already has scanning, exploitation, repair, verification, and reproduction, making it naturally close to the Code Agent loop. Third is EDA and circuit design: RTL, simulation, synthesis, constraints, timing, and verification already live inside a strong toolchain. Fourth is Bioscience, especially biopharma, with experiments, data, scripts, metrics, and reproduction chains. Fifth is broader Science, where many research workflows are being reorganized into executable, traceable task environments.</p>
-        <ol class="observation-list" aria-label="Application surface observations">
-          <li><strong>Auto Research</strong><span>The interesting part is turning topic selection, search, experiment scripts, data analysis, figures, reports, and reproduction into a workflow. It is closer to research-process automation; one-shot Q&A only covers a small part.</span></li>
-          <li><strong>Cyber</strong><span>Security tasks naturally have toolchains, sandboxes, scanning, exploitation, repair, and verification. The chain is long, and the feedback is clearer, so it maps well to the Code Agent work loop.</span></li>
-          <li><strong>EDA / circuit design</strong><span>Circuit design has RTL, netlists, simulation, synthesis, constraints, timing closure, and formal verification. If an Agent can enter this toolchain, the feedback is harder than many open-ended tasks.</span></li>
-          <li><strong>Bioscience / biopharma</strong><span>Biopharma involves experiment design, data processing, scripts, metrics, reproduction, and compliance constraints. Once these processes are organized into environments, they become close to new Agent task fields.</span></li>
-          <li><strong>Other Science</strong><span>Broader scientific research is moving in the same direction: literature, data, experiment logs, simulations, analysis scripts, and reports can be chained into longer execution paths.</span></li>
+        <ol class="observation-list" aria-label="Five spillover domains">
+          <li><strong>Cybersecurity</strong><span>Sandboxes, scanning, exploitation, patching, and verification already form a long chain with sharp pass/fail signals.</span></li>
+          <li><strong>EDA &amp; Circuit Design</strong><span>RTL, netlists, simulation, synthesis, timing closure, and formal verification provide some of the hardest verifiers outside software.</span></li>
+          <li><strong>Auto Research</strong><span>Chaining literature search, experiment scripts, metric plots, and reproducible reports into continuous execution loops rather than one-shot Q&amp;A.</span></li>
+          <li><strong>Bioscience &amp; Biopharma</strong><span>Experiment design, bioinformatics scripts, assay metrics, and compliance trails — thick economic value, though wet-lab feedback remains slow.</span></li>
+          <li><strong>Broader Science &amp; Data Workflows</strong><span>Simulation pipelines, notebooks, data validation, and automated reporting increasingly wired through <span class="em-term">MCP</span> and reproducible harnesses.</span></li>
         </ol>
-        <p>These directions currently look like application-surface spillover. They first absorb real demand and solve efficiency problems in specific scenes. The real question is whether they can produce stable task distributions. If a field has high-value tasks happening every day, and the task process can be recorded, verified, and replayed, it will begin to move closer to Code rather than remain a demo scene.</p>
-        <p>That is what I mean by growing out of Code. New task domains are being reorganized by Code's format. They do not all need to become software development. The key is whether the domain can become an environment where Agents can work for a long time.</p>
-      </section>
 
-      <section class="article-section" id="future-horizontal">
-        <h2>Situational Awareness (I): more tasks joining the Code Agent application surface</h2>
-        <p>Over the next few months, the application surface will heat up first. More tasks will join the Code Agent application surface: Auto Research, Cyber, EDA and circuit design, data analysis, scientific experiments, biopharma, GUI and browser tasks. They may not become new training fields at the beginning. They will first learn Code Agent's task organization method: split work into executable steps, expose environment state, and connect feedback and verification into the workflow.</p>
-        <p>This kind of joining requires taking real workflows apart and placing them inside an environment where an Agent can continue working. The task entry needs to be clear. Tool calls need to be stable. Intermediate state needs to be visible. The final result needs to be checkable. <strong>Only then does the Agent move from one-time answering into repeated action inside a task field.</strong></p>
-        <p>This line is about whether real task domains can be reshaped into Code-like environments. GUI needs state representation and replay. Cyber needs safety boundaries and reproducible environments. EDA needs toolchain access, simulation feedback, constraint generation, and timing closure. Bio and Science need experiment workflows and metric verification. Data analysis needs a loop across data, scripts, charts, and conclusions. These sound like engineering problems, but they are the gate that determines whether an application surface can enter the Agent system.</p>
-        <p>The thicker an application surface becomes, the more it provides real demand, real budgets, and real workflows. It also becomes more likely to feed model capability growth. In the short run, these tasks will enter as tools, MCP surfaces, workflows, and harnesses. In the long run, a small number of them may accumulate stable environments and stable feedback, then continue moving toward the training frontier.</p>
         <figure class="visual-figure lane-figure">
-          <figcaption>Figure 4: training frontier and application surface: can the task become a scalable Agent training field, and how thick is the real task domain?</figcaption>
+          <figcaption>Figure 4: Mapping Agent domains across Training Frontier (vertical) and Application Surface (horizontal).</figcaption>
           <svg viewBox="0 0 980 430" role="img" aria-label="Training frontier and application surface axes for future agent opportunities">
             <defs>
               <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#5e2e14"></path></marker>
@@ -499,36 +357,31 @@
             <text x="408" y="226" text-anchor="middle" class="detail">task still converging</text>
           </svg>
         </figure>
-        <p>This is also why MCP and Tool Use matter. They are more like application-surface infrastructure: wrap external systems as typed tools so non-code tasks can enter a Code Agent style loop. Valuable application expansion lets Agents work in more real environments, instead of merely knowing more industry nouns.</p>
       </section>
 
-      <section class="article-section" id="future-vertical">
-        <h2>Situational Awareness (II): today's application surfaces may become tomorrow's training frontiers</h2>
-        <p>The second line is more important: can today's application surfaces grow into new training frontiers? Code Agent has already demonstrated one version of this. A high-value application task can become a main field for training model Agent capability. The next crossing point may come from Auto Research, Cyber, EDA and circuit design, biopharma, scientific research, or another task domain.</p>
-        <p>The key question is which direction can move from application into training environment. Application surfaces first solve business problems. Training frontiers then lift the model capability ceiling. For a task domain to make that upgrade, it needs to continuously produce high-quality trajectories, provide automatic feedback, support repeated training, and scale with data and environment expansion.</p>
-        <p>The filter is hard. The task must be verifiable, the chain must be long enough, and failure must be attributable. Verifiable means the result can be judged through tests, replay, metrics, rules, or external environment state. Long enough means the task spans multiple steps and exposes planning and error recovery. Attributable failure makes it possible to turn one failure into training material for the next round.</p>
-        <p>This upgrade usually will not happen in one step. An application surface first appears as a product or tool that solves efficiency in one concrete scene. Then it gradually grows harnesses, task generation, environment replay, verifiers, and data logging. Only after that can it become a training field. <strong>The real dividing line is whether it moves from helping a person do one task to continuously producing a trainable task distribution.</strong></p>
+      <section class="article-section" id="upgrade">
+        <h2>05 · Which Application Surfaces Can Graduate into Training Frontiers?</h2>
+        <p>The deeper question isn't which sector makes a flashy demo — it is <span class="em-claim">which application surface can graduate from "helping a human once" into "continuously manufacturing trainable trajectories"</span>. The gate is unforgiving: <span class="em-clay">reproducible environments</span>, <span class="em-clay">automatic verifiers</span>, and <span class="em-clay">attributable failures</span>.</p>
+
         <div class="candidate-grid" aria-label="Training frontier readiness">
-          <div class="candidate-card"><strong>Auto Research</strong><span>Readiness: medium. The chain is long, but task definition, result verification, and reproduction still need to harden before it becomes reliable training fuel.</span></div>
-          <div class="candidate-card"><strong>Cyber</strong><span>Readiness: high if safe reproducible sandboxes can be built. Verifiers are clearer than most domains, while compliance and containment are the main gates.</span></div>
-          <div class="candidate-card"><strong>EDA / circuit design</strong><span>Readiness: high-value but gated. Feedback is hard and the chains are long, but tool access, closed data, and design-space complexity raise the barrier.</span></div>
-          <div class="candidate-card"><strong>Bioscience / biopharma</strong><span>Readiness: valuable but slow. The domain is thick, yet feedback is noisy, expensive, compliance-heavy, and often far from immediate verification.</span></div>
-          <div class="candidate-card"><strong>Other Science</strong><span>Readiness: uneven. Some workflows can become long-chain environments, but most still need harder task definitions, stronger verifiers, and more stable reproduction.</span></div>
+          <div class="candidate-card"><strong>Cyber · <span class="em-teal">Readiness: High</span></strong><span>Hardest verifiers after SWE. The real gate is safe, deterministic containment sandboxes and compliance.</span></div>
+          <div class="candidate-card"><strong>EDA / Circuits · <span class="em-teal">High Value, Gated</span></strong><span>Brutally objective simulation &amp; timing feedback, but proprietary tool licenses and closed RTL datasets raise entry cost.</span></div>
+          <div class="candidate-card"><strong>Auto Research · <span class="em-amber">Readiness: Medium</span></strong><span>Rich long-horizon chains, yet open-ended task definitions and noisy research scoring still need to harden.</span></div>
+          <div class="candidate-card"><strong>Bioscience · <span class="em-amber">Thick Value, Slow Loop</span></strong><span>Massive commercial payoff, but wet-lab latency, cost, and compliance keep immediate RL feedback thin.</span></div>
+          <div class="candidate-card"><strong>Broader Science · <span class="em-amber">Uneven</span></strong><span>Simulation-heavy subfields can graduate early; looser experimental domains stay at the workflow-harness layer for now.</span></div>
         </div>
-        <p>These are the same categories as the earlier application-surface observations, but now viewed through a readiness lens: who is closest to becoming a training frontier, and what bottleneck still blocks that upgrade? Cyber and EDA look closer because their feedback can be hard. Auto Research has long chains but softer task definitions. Bioscience has thick value but slow, noisy feedback. Broader Science remains uneven until task definitions and verifiers harden.</p>
-        <p>So I would look past the LLM demo and check for environment engineering: standardized task entry, stable reproduction of the same scene, the ability to locate whether failure came from planning, tools, data, or verification, and trajectories that can be kept for training. Without this, a hot application surface stays at the application layer. With this, it can become fuel for the training frontier.</p>
-        <p>Over the next few months, I will pay more attention to these signals: stable environments, stable verifiers, and stable trajectories appearing inside an application surface. When all three appear together, the task may move beyond application opportunity and grow into a new training frontier.</p>
+
+        <p>Whenever I evaluate a hot Agent startup now, I skip the demo video and look for <span class="em-term">environment engineering</span>: standardized task entry, deterministic replay, failure attribution (planning vs. tool vs. data), and logged trajectories. Without those three — <span class="em-teal">stable env, stable verifier, stable traces</span> — a domain stays an app; with them, it becomes training fuel.</p>
       </section>
 
       <section class="article-section" id="strategy">
-        <h2>Competitive strategy: stand 15 degrees away from consensus</h2>
-        <p>This judgment eventually becomes practical: if Code Agent is already consensus, where is the new position? I think the better position is 15 degrees away from consensus. Stay close enough to Code to inherit its task template, toolchain, and training signal. Stay far enough from the most crowded center to build differentiation in a new task domain.</p>
-        <p>Code Agent has shown that a real task domain can have both commercial value and training value. Software engineering is the first mature example because it has real budgets, strong toolchains, hard feedback, verifiable results, and long-chain trajectories. Once this pattern is visible, competitive strategy splits into two lines: one line searches for the next training frontier capable of lifting the Agent capability ceiling, and one line connects more real tasks into Code as a general Agent / environment template.</p>
-        <p>The training-frontier strategy is to press on the next task that can scale up Agent intelligence. This task must be long enough to expose planning, tool calling, state tracking, and error recovery. It also needs a stable environment, hard verifiers, and replayable trajectories. Without those, it is hard to become a training field. SWE is the clearest current template. The next candidates may be Cyber, EDA and circuit design, Auto Research, or other science tasks.</p>
-        <p>Directions that can continuously produce high-quality training signals are worth watching more closely. If Cyber solves compliance and reproduction, it has a long chain of sandboxing, scanning, exploitation, repair, and verification. If EDA connects into toolchains, it has hard feedback from RTL, simulation, synthesis, constraints, and timing closure. If Auto Research standardizes research processes, it can turn search, experiments, data, figures, and reports into replayable trajectories. The valuable part in these directions is the environment, task construction, and verifier.</p>
-        <p>The application-surface strategy is to connect more real tasks into Code as a general Agent / environment template. Each industry needs to reshape tasks into executable, stateful work loops with tools, feedback, and verification. A chatbot layer only solves the surface. The real opportunities in MCP, GUI, data analysis, research workflows, enterprise systems, and biopharma sit in this transformation.</p>
-        <p>The most important application-surface variable is task depth. Are real users doing this every day? Is there budget? Are there existing digital environments and tool interfaces? Can the result be verified? Industry knowledge Q&A can easily stay at the demo layer. Industry workflows that become Code-like tasks can let Agents enter production.</p>
-        <p>For an individual or a team, the center of consensus is not always the best place to stand. The more valuable question is whether your task domain has unique data, toolchains, customer workflows, or verifiers. Can it stay close enough to the Code trunk and be organized into an executable, observable, verifiable, replayable environment? <strong>If yes, that 15-degree angle may be a better bet than the crowded center.</strong></p>
+        <h2>06 · Competitive Strategy: Stand 15° Off Consensus</h2>
+        <p>Once everyone agrees <span class="em-term">Code Agent</span> works, the exact center of consensus gets brutally crowded. The smarter stance is <span class="em-amber">15 degrees away from consensus</span>: stay close enough to Code's trunk to inherit its execution loop, tool abstractions, and RL signal, while stepping far enough sideways to own differentiated environments, proprietary toolchains, or verifiers.</p>
+
+        <div class="op-callout is-amber">
+          <span class="op-callout-kicker">The 15° Checklist for Any Team</span>
+          <p>Ask one practical question: <span class="em-claim">does my domain have real daily budgets, unique toolchains, and a path to an executable, verifiable, replayable environment?</span> If yes, betting on that <span class="em-num is-amber">15°</span> angle beats fighting ten frontier labs head-on in the crowded SWE center.</p>
+        </div>
       </section>
     </article>
 

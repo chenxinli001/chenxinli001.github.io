@@ -454,10 +454,57 @@
     applyFilter('core', false);
   }
 
-  /* 8. Writing Expand Toggle (Homepage 4 -> 9) & Blogs Archive Category Filter */
+  /* 8. Writing Expand Toggle & Blogs Archive Category + Pinned Filter */
   function initWritingControls() {
     const expandBtn = document.getElementById('writing-expand-btn');
     const cards = Array.from(document.querySelectorAll('.writing-card'));
+    const blogFilters = Array.from(document.querySelectorAll('.filter-pill[data-blog-filter]'));
+
+    if (blogFilters.length && cards.length) {
+      const match = (card, f) => {
+        if (f === 'all') return true;
+        if (f === 'pinned') return card.dataset.pinned === 'true';
+        return (card.dataset.blogCat || '').split(/\s+/).includes(f);
+      };
+      const pinnedCount = cards.filter(c => c.dataset.pinned === 'true').length;
+
+      blogFilters.forEach(btn => {
+        const c = btn.querySelector('.count');
+        if (c) c.textContent = String(cards.filter(card => match(card, btn.dataset.blogFilter)).length);
+      });
+
+      const apply = f => {
+        blogFilters.forEach(b => {
+          const on = b.dataset.blogFilter === f;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        cards.forEach(card => {
+          card.classList.toggle('is-hidden', !match(card, f));
+        });
+        if (expandBtn) {
+          const showBtn = f === 'pinned' || f === 'all';
+          expandBtn.hidden = !showBtn;
+          if (f === 'pinned') {
+            expandBtn.textContent = `Show all ${cards.length} writings (+${cards.length - pinnedCount} more)`;
+          } else if (f === 'all') {
+            expandBtn.textContent = `Collapse to ${pinnedCount} pinned writings`;
+          }
+        }
+      };
+
+      blogFilters.forEach(btn => btn.addEventListener('click', () => apply(btn.dataset.blogFilter)));
+      expandBtn?.addEventListener('click', () => {
+        const activeBtn = blogFilters.find(b => b.classList.contains('is-active'));
+        const next = activeBtn && activeBtn.dataset.blogFilter === 'all' ? 'pinned' : 'all';
+        apply(next);
+      });
+
+      const hasPinnedFilter = blogFilters.some(b => b.dataset.blogFilter === 'pinned');
+      apply(hasPinnedFilter ? 'pinned' : 'all');
+      return;
+    }
+
     if (expandBtn && cards.length) {
       let expanded = false;
       const sync = () => {
@@ -474,27 +521,6 @@
         sync();
       });
       sync();
-    }
-
-    const blogFilters = Array.from(document.querySelectorAll('.filter-pill[data-blog-filter]'));
-    if (blogFilters.length && cards.length) {
-      const match = (card, f) => f === 'all' || (card.dataset.blogCat || '').split(/\s+/).includes(f);
-      blogFilters.forEach(btn => {
-        const c = btn.querySelector('.count');
-        if (c) c.textContent = String(cards.filter(card => match(card, btn.dataset.blogFilter)).length);
-      });
-      const apply = f => {
-        blogFilters.forEach(b => {
-          const on = b.dataset.blogFilter === f;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', String(on));
-        });
-        cards.forEach(card => {
-          card.classList.toggle('is-hidden', !match(card, f));
-        });
-      };
-      blogFilters.forEach(btn => btn.addEventListener('click', () => apply(btn.dataset.blogFilter)));
-      apply('all');
     }
   }
 
