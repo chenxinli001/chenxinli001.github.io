@@ -1,0 +1,410 @@
+(() => {
+  'use strict';
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* 1. Theme Toggle (default warm paper light, persists choice) */
+  function initThemeToggle() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const syncLabel = () => {
+      const dark = document.documentElement.classList.contains('dark');
+      btn.setAttribute('aria-pressed', String(dark));
+      const lbl = btn.querySelector('.theme-label');
+      if (lbl) lbl.textContent = dark ? 'Light' : 'Dark';
+    };
+    syncLabel();
+    btn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('cxli-theme', dark ? 'dark' : 'light'); } catch (_) {}
+      syncLabel();
+    });
+  }
+
+  /* 2. Sticky Nav Glide Pill + Scroll Progress + Reading Dock */
+  function initNavAndScroll() {
+    const nav = document.querySelector('.nvs');
+    const glide = nav ? nav.querySelector('.nav-glide') : null;
+    const navLinks = nav ? Array.from(nav.querySelectorAll('a[data-section]')) : [];
+    const progressWrap = document.querySelector('.scroll-progress');
+    const progressBar = progressWrap ? progressWrap.querySelector('i') : null;
+    const dock = document.getElementById('reading-dock');
+    const dockSec = dock ? dock.querySelector('.reading-dock-sec') : null;
+
+    const sections = navLinks
+      .map(link => {
+        const id = link.dataset.section;
+        const el = document.getElementById(id);
+        return el ? { id, link, el, title: link.textContent.trim() } : null;
+      })
+      .filter(Boolean);
+
+    let activeLink = navLinks[0] || null;
+
+    const moveGlide = (target, instant = false) => {
+      if (!nav || !glide || !target) return;
+      const navRect = nav.getBoundingClientRect();
+      const rect = target.getBoundingClientRect();
+      const left = rect.left - navRect.left + nav.scrollLeft;
+      if (instant) glide.style.transition = 'none';
+      glide.style.width = `${rect.width}px`;
+      glide.style.transform = `translateX(${left}px)`;
+      glide.style.opacity = '1';
+      nav.classList.add('has-glide');
+      if (instant) {
+        glide.getBoundingClientRect();
+        glide.style.transition = '';
+      }
+    };
+
+    const setActive = (link, instant = false) => {
+      if (!link) return;
+      activeLink = link;
+      navLinks.forEach(a => {
+        if (a === link) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      moveGlide(link, instant);
+    };
+
+    if (activeLink) {
+      requestAnimationFrame(() => setActive(activeLink, true));
+    }
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const y = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, y / maxScroll));
+
+        if (progressWrap && progressBar) {
+          progressWrap.classList.toggle('is-active', y > 24);
+          progressBar.style.transform = `scaleX(${ratio})`;
+        }
+
+        const anchorY = y + 140;
+        let current = sections[0];
+        for (const s of sections) {
+          if (s.el.offsetTop <= anchorY) current = s;
+        }
+        if (y + window.innerHeight >= document.documentElement.scrollHeight - 40 && sections.length) {
+          current = sections[sections.length - 1];
+        }
+        if (current && current.link !== activeLink) {
+          setActive(current.link);
+        }
+        if (dock && dockSec && current) {
+          dock.classList.toggle('is-visible', y > 380);
+          dockSec.textContent = current.title;
+        }
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      if (activeLink) moveGlide(activeLink, true);
+    });
+    onScroll();
+
+    if (dock) {
+      dock.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      });
+    }
+  }
+
+  /* 3. Pointer-Tracking Warm Paper Spotlight */
+  function initSpotlights() {
+    if (reducedMotion.matches) return;
+    document.querySelectorAll('.hy-spot').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  /* 4. Subtle Below-the-Fold Scroll Reveal (Non-blocking, instant on fast jump) */
+  function initScrollReveal() {
+    const items = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (!items.length || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+    const reveal = el => {
+      if (!el.classList.contains('hy-reveal-wait')) return;
+      el.classList.remove('hy-reveal-wait');
+      el.classList.add('hy-reveal-in');
+    };
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        reveal(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '120px 0px 120px 0px', threshold: 0.01 });
+
+    items.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 80) return;
+      el.style.setProperty('--hy-delay', `${Math.min(idx % 3, 2) * 35}ms`);
+      el.classList.add('hy-reveal-wait');
+      io.observe(el);
+    });
+
+    const flushVisible = () => {
+      items.forEach(el => {
+        if (!el.classList.contains('hy-reveal-wait')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) {
+          reveal(el);
+          io.unobserve(el);
+        }
+      });
+    };
+    window.addEventListener('scroll', flushVisible, { passive: true });
+  }
+
+  /* 5. Showreel Preview Videos (Viewport & Visibility Aware) */
+  function initReelVideos() {
+    const videos = Array.from(document.querySelectorAll('.reel-video'));
+    if (!videos.length) return;
+
+    const visibleSet = new Set();
+    const safePlay = v => {
+      if (reducedMotion.matches || document.hidden || navigator.connection?.saveData) return;
+      v.play().catch(() => {});
+    };
+
+    videos.forEach(v => {
+      v.muted = true;
+      v.addEventListener('error', () => {
+        v.closest('.reel-card, .visual-tile')?.classList.add('has-error');
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const v = entry.target;
+          if (entry.isIntersecting) {
+            visibleSet.add(v);
+            safePlay(v);
+          } else {
+            visibleSet.delete(v);
+            v.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      videos.forEach(v => io.observe(v));
+    } else {
+      videos.forEach(v => { visibleSet.add(v); safePlay(v); });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      videos.forEach(v => {
+        if (document.hidden) v.pause();
+        else if (visibleSet.has(v)) safePlay(v);
+      });
+    });
+
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) videos.forEach(v => v.pause());
+    });
+  }
+
+  /* 6. Video Lightbox Modal */
+  function initLightbox() {
+    const modal = document.getElementById('video-lightbox');
+    if (!modal) return;
+    const videoEl = modal.querySelector('video');
+    const titleEl = modal.querySelector('.lightbox-title');
+    const subEl = modal.querySelector('.lightbox-sub');
+    const projLink = modal.querySelector('.lightbox-project-link');
+    const closeBtn = modal.querySelector('.lightbox-close');
+    let fallbackSrc = '';
+    let lastTrigger = null;
+
+    const close = () => {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.load();
+      }
+      if (lastTrigger) lastTrigger.focus();
+    };
+
+    const open = trigger => {
+      lastTrigger = trigger;
+      const src = trigger.dataset.videoHd || trigger.dataset.videoSrc;
+      fallbackSrc = trigger.dataset.videoFallback || '';
+      const poster = trigger.dataset.videoPoster || '';
+      const title = trigger.dataset.videoTitle || '';
+      const sub = trigger.dataset.videoSub || '';
+      const href = trigger.dataset.videoProject || '';
+
+      if (titleEl) titleEl.textContent = title;
+      if (subEl) subEl.textContent = sub;
+      if (projLink) {
+        if (href) {
+          projLink.href = href;
+          projLink.hidden = false;
+        } else {
+          projLink.hidden = true;
+        }
+      }
+      if (videoEl && src) {
+        videoEl.poster = poster;
+        videoEl.src = src;
+        videoEl.currentTime = 0;
+        videoEl.play().catch(() => {});
+      }
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    };
+
+    if (videoEl) {
+      videoEl.addEventListener('error', () => {
+        if (fallbackSrc && videoEl.src !== new URL(fallbackSrc, location.href).href) {
+          const next = fallbackSrc;
+          fallbackSrc = '';
+          videoEl.src = next;
+          videoEl.play().catch(() => {});
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-video-trigger]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        open(btn);
+      });
+    });
+
+    closeBtn?.addEventListener('click', close);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+    });
+  }
+
+  /* 7. Publications Interactive Filtering (Core 15 default + All 36 + Topics) */
+  function initPubFilters() {
+    const filterBtns = Array.from(document.querySelectorAll('.filter-pill[data-filter]'));
+    const items = Array.from(document.querySelectorAll('.pub-item'));
+    const expandBtn = document.getElementById('pub-expand-btn');
+    if (!filterBtns.length || !items.length) return;
+
+    const matchesFilter = (item, filter) => {
+      if (filter === 'all') return true;
+      if (filter === 'core') return item.dataset.core === 'true';
+      if (filter === 'first') return item.dataset.first === 'true';
+      const cats = (item.dataset.cat || '').split(/\s+/);
+      return cats.includes(filter);
+    };
+
+    // Populate live counts on each pill
+    filterBtns.forEach(btn => {
+      const countEl = btn.querySelector('.count');
+      if (!countEl) return;
+      const n = items.filter(it => matchesFilter(it, btn.dataset.filter)).length;
+      countEl.textContent = String(n);
+    });
+
+    const totalCount = items.length;
+    const coreCount = items.filter(it => it.dataset.core === 'true').length;
+
+    const applyFilter = filter => {
+      filterBtns.forEach(b => {
+        const on = b.dataset.filter === filter;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      items.forEach(item => {
+        item.classList.toggle('is-hidden', !matchesFilter(item, filter));
+      });
+      if (expandBtn) {
+        if (filter === 'core') {
+          expandBtn.hidden = false;
+          expandBtn.dataset.next = 'all';
+          expandBtn.textContent = `Show all ${totalCount} publications (+${totalCount - coreCount} more)`;
+        } else if (filter === 'all') {
+          expandBtn.hidden = false;
+          expandBtn.dataset.next = 'core';
+          expandBtn.textContent = `Collapse to Core ${coreCount}`;
+        } else {
+          expandBtn.hidden = false;
+          expandBtn.dataset.next = 'all';
+          expandBtn.textContent = `Show all ${totalCount} publications`;
+        }
+      }
+    };
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    expandBtn?.addEventListener('click', () => {
+      const next = expandBtn.dataset.next || 'all';
+      applyFilter(next);
+      if (next === 'core') {
+        document.getElementById('publications')?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      }
+    });
+
+    applyFilter('core');
+  }
+
+  /* 8. Click-to-Copy WeChat Pill */
+  function initWechatCopy() {
+    const btn = document.getElementById('wechat-copy');
+    if (!btn) return;
+    const labelEl = btn.querySelector('.wechat-label');
+    const orig = labelEl ? labelEl.textContent : 'WeChat';
+    let timer = 0;
+
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.wechat || 'jasonchenxinli';
+      try {
+        await navigator.clipboard.writeText(id);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = id;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (__) {}
+        ta.remove();
+      }
+      btn.classList.add('is-copied');
+      if (labelEl) labelEl.textContent = `Copied: ${id}`;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (labelEl) labelEl.textContent = orig;
+      }, 2000);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
+    initNavAndScroll();
+    initSpotlights();
+    initScrollReveal();
+    initReelVideos();
+    initLightbox();
+    initPubFilters();
+    initWechatCopy();
+  });
+})();
