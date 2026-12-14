@@ -3119,3 +3119,173 @@ body {
     padding: 14px 15px;
   }
 }
+
+/* ==========================================================================
+   Frosted Warm-Paper Tactile Reader Surface (v2026.12g)
+   Authentic CoworkerBench / HyVid dual-pass PNG paper-grain + matte frost
+   ========================================================================== */
+:root {
+  --paper-grain-url: url("../data/images/textures/paper-grain-light-v2.png");
+  --frost-grain-url: url("../data/images/textures/grain-frost-v2.png");
+  --paper-bg: url("../data/images/textures/paper-grain-light-v2.png") fixed #f3ede2;
+  --frost-sheet: linear-gradient(165deg, rgba(253, 250, 245, 0.82) 0%, rgba(249, 245, 237, 0.74) 100%);
+  --frost-sub: linear-gradient(165deg, rgba(255, 253, 249, 0.70) 0%, rgba(246, 240, 230, 0.56) 100%);
+  --frost-tile: rgba(255, 253, 250, 0.74);
+  --frost-ring:
+    0 0 0 1px rgba(42, 36, 32, 0.10),
+    inset 0 1px 0 rgba(255, 253, 248, 0.88),
+    0 1px 2px rgba(42, 32, 20, 0.035),
+    0 12px 30px -18px rgba(42, 30, 18, 0.17);
+}
+
+:root.dark {
+  --paper-grain-url: url("../data/images/textures/paper-grain-dark-v2.png");
+  --paper-bg: url("../data/images/textures/paper-grain-dark-v2.png") fixed #1d1a18;
+  --frost-sheet: linear-gradient(165deg, rgba(44, 40, 36, 0.78) 0%, rgba(34, 31, 28, 0.70) 100%);
+  --frost-sub: linear-gradient(165deg, rgba(44, 40, 36, 0.62) 0%, rgba(31, 28, 25, 0.50) 100%);
+  --frost-tile: rgba(50, 46, 42, 0.66);
+  --frost-ring:
+    0 0 0 1px rgba(255, 246, 234, 0.095),
+    inset 0 1px 0 rgba(255, 248, 238, 0.09),
+    0 16px 36px -20px rgba(0, 0, 0, 0.66);
+}
+
+body {
+  position: relative;
+  background:
+    radial-gradient(64% 48% at 16% 0%, rgba(255, 251, 244, 0.56), transparent 68%),
+    radial-gradient(54% 48% at 86% 92%, rgba(196, 160, 112, 0.16), transparent 68%),
+    radial-gradient(40% 34% at 14% 16%, rgba(181, 93, 64, 0.08), transparent 68%),
+    var(--paper-bg);
+  background-size: auto, auto, auto, 256px 256px;
+}
+
+:root.dark body {
+  background:
+    radial-gradient(60% 45% at 18% 0%, rgba(255, 224, 190, 0.06), transparent 68%),
+    radial-gradient(52% 46% at 85% 88%, rgba(196, 148, 96, 0.08), transparent 66%),
+    radial-gradient(40% 34% at 16% 16%, rgba(220, 130, 99, 0.10), transparent 68%),
+    var(--paper-bg);
+  background-size: auto, auto, auto, 256px 256px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--paper-grain-url);
+  background-size: 256px 256px;
+  opacity: 0.72;
+}
+
+:root.dark body::before {
+  opacity: 0.76;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  pointer-events: none;
+  background: none;
+  background-image: var(--frost-grain-url);
+  background-size: 256px 256px;
+  mix-blend-mode: multiply;
+  opacity: 0.056;
+}
+
+:root.dark body::after {
+  background: none;
+  background-image: var(--frost-grain-url);
+  background-size: 256px 256px;
+  mix-blend-mode: soft-light;
+  opacity: 0.068;
+}
+
+.page-shell,
+.article-page,
+.publication-page {
+  position: relative;
+  z-index: 1;
+}
+
+.site-topbar,
+.hero-nav,
+.publication-page .site-topbar {
+  background: rgba(245, 239, 228, 0.74);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(42, 36, 32, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 248, 0.88),
+    0 10px 26px -16px rgba(42, 30, 18, 0.20);
+}
+
+:root.dark .site-topbar,
+:root.dark .hero-nav,
+:root.dark .publication-page .site-topbar {
+  background: rgba(29, 26, 24, 0.72);
+  border-color: rgba(255, 248, 238, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 238, 0.09),
+    0 12px 28px -16px rgba(0, 0, 0, 0.65);
+}
+
+.article-shell,
+.publication-page .article-shell,
+.icml-code-page .article-shell,
+.discussion-shell {
+  background: var(--frost-sheet);
+  backdrop-filter: blur(14px) saturate(128%);
+  -webkit-backdrop-filter: blur(14px) saturate(128%);
+  box-shadow: var(--frost-ring);
+}
+
+.op-brief,
+.meta-grid,
+.visual-figure,
+.generated-image-figure,
+.table-figure,
+.next-series-link,
+.feature-card,
+.link-panel,
+.citation-block,
+.math-block {
+  background: var(--frost-sub);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.74);
+}
+
+:root.dark .op-brief,
+:root.dark .meta-grid,
+:root.dark .visual-figure,
+:root.dark .generated-image-figure,
+:root.dark .table-figure,
+:root.dark .next-series-link,
+:root.dark .feature-card,
+:root.dark .link-panel,
+:root.dark .citation-block,
+:root.dark .math-block {
+  box-shadow: inset 0 1px 0 rgba(255, 248, 238, 0.08);
+}
+
+.op-kpi,
+.op-col,
+.icml-code-page .reason-card,
+.icml-code-page .candidate-card {
+  background: var(--frost-tile);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.80), 0 4px 14px -10px rgba(42, 30, 18, 0.14);
+}
+
+:root.dark .op-kpi,
+:root.dark .op-col,
+:root.dark .icml-code-page .reason-card,
+:root.dark .icml-code-page .candidate-card {
+  box-shadow: inset 0 1px 0 rgba(255, 248, 238, 0.09), 0 6px 16px -10px rgba(0, 0, 0, 0.45);
+}

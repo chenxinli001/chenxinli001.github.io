@@ -2342,3 +2342,186 @@ section[id] {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Frosted Warm-Paper Tactile System (v2026.12m)
+   Authentic CoworkerBench / HyVid dual-pass PNG paper-grain + matte frost
+   ========================================================================== */
+:root {
+  --bg: #f3ede2;
+  --paper-glow: rgba(255, 251, 244, 0.56);
+  --paper-parchment: rgba(196, 160, 112, 0.16);
+  --paper-grain-url: url("../data/images/textures/paper-grain-light-v2.png");
+  --frost-grain-url: url("../data/images/textures/grain-frost-v2.png");
+  --paper-bg: url("../data/images/textures/paper-grain-light-v2.png") fixed var(--bg);
+  --frost-surface: linear-gradient(165deg, rgba(253, 250, 245, 0.80) 0%, rgba(249, 245, 237, 0.72) 100%);
+  --frost-surface-strong: linear-gradient(165deg, rgba(255, 253, 249, 0.88) 0%, rgba(251, 247, 240, 0.80) 100%);
+  --frost-bar: rgba(245, 239, 228, 0.74);
+  --frost-pill: rgba(253, 250, 245, 0.74);
+  --frost-sunken: rgba(232, 224, 212, 0.72);
+  --frost-ring:
+    0 0 0 1px rgba(42, 36, 32, 0.10),
+    inset 0 1px 0 rgba(255, 253, 248, 0.88),
+    0 1px 2px rgba(42, 32, 20, 0.035),
+    0 10px 26px -18px rgba(42, 32, 20, 0.16);
+  --frost-ring-hover:
+    0 0 0 1px color-mix(in oklab, var(--clay) 34%, rgba(42, 36, 32, 0.10)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 14px 32px -18px rgba(42, 32, 20, 0.22);
+}
+
+:root.dark {
+  --bg: #1d1a18;
+  --paper-glow: rgba(255, 224, 190, 0.06);
+  --paper-parchment: rgba(196, 148, 96, 0.08);
+  --paper-grain-url: url("../data/images/textures/paper-grain-dark-v2.png");
+  --paper-bg: url("../data/images/textures/paper-grain-dark-v2.png") fixed var(--bg);
+  --frost-surface: linear-gradient(165deg, rgba(44, 40, 36, 0.76) 0%, rgba(34, 31, 28, 0.68) 100%);
+  --frost-surface-strong: linear-gradient(165deg, rgba(50, 46, 42, 0.86) 0%, rgba(38, 34, 31, 0.78) 100%);
+  --frost-bar: rgba(29, 26, 24, 0.72);
+  --frost-pill: rgba(46, 42, 38, 0.72);
+  --frost-sunken: rgba(20, 18, 16, 0.70);
+  --frost-ring:
+    0 0 0 1px rgba(255, 246, 234, 0.095),
+    inset 0 1px 0 rgba(255, 246, 234, 0.08),
+    0 12px 28px -18px rgba(0, 0, 0, 0.62);
+  --frost-ring-hover:
+    0 0 0 1px color-mix(in oklab, var(--clay) 42%, rgba(255, 246, 234, 0.10)),
+    inset 0 1px 0 rgba(255, 248, 238, 0.13),
+    0 18px 36px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* Layer 1: Warm parchment radial washes over seamless tactile paper-grain PNG */
+body {
+  background:
+    radial-gradient(64% 48% at 16% 0%, var(--paper-glow), transparent 68%),
+    radial-gradient(54% 48% at 86% 92%, var(--paper-parchment), transparent 68%),
+    radial-gradient(40% 34% at 14% 18%, color-mix(in oklab, var(--clay) 8%, transparent), transparent 68%),
+    var(--paper-bg);
+  background-size: auto, auto, auto, 256px 256px;
+}
+
+:root.dark body {
+  background:
+    radial-gradient(60% 45% at 18% 0%, var(--paper-glow), transparent 68%),
+    radial-gradient(52% 46% at 85% 88%, var(--paper-parchment), transparent 66%),
+    radial-gradient(40% 34% at 16% 16%, color-mix(in oklab, var(--clay) 11%, transparent), transparent 68%),
+    var(--paper-bg);
+  background-size: auto, auto, auto, 256px 256px;
+}
+
+/* Layer 2: Fixed fine warm-paper grain pass under cards (CoworkerBench / HyVid) */
+body::before {
+  inset: 0;
+  z-index: 0;
+  background-image: var(--paper-grain-url);
+  background-size: 256px 256px;
+  opacity: 0.72;
+}
+
+:root.dark body::before {
+  opacity: 0.76;
+}
+
+/* Layer 3: Whisper-crisp matte frosted sandblast micro-grain pass OVER all cards */
+body::after {
+  inset: 0;
+  z-index: 32;
+  background: none;
+  background-image: var(--frost-grain-url);
+  background-size: 256px 256px;
+  mix-blend-mode: multiply;
+  opacity: 0.056;
+  animation: none;
+  will-change: auto;
+}
+
+:root.dark body::after {
+  background: none;
+  background-image: var(--frost-grain-url);
+  background-size: 256px 256px;
+  mix-blend-mode: soft-light;
+  opacity: 0.068;
+}
+
+/* Frosted Paper-Glass Sticky Topbar & Floating Dock */
+.topbar {
+  background: var(--frost-bar);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border-bottom: 1px solid rgba(42, 36, 32, 0.10);
+  box-shadow: 0 1px 0 rgba(255, 253, 248, 0.55);
+}
+
+:root.dark .topbar {
+  border-bottom-color: rgba(255, 248, 238, 0.09);
+  box-shadow: 0 1px 0 rgba(255, 248, 236, 0.05);
+}
+
+.nvs {
+  background: var(--frost-sunken);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+}
+
+.topbar-pill,
+.reading-dock {
+  background: var(--frost-pill);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: var(--frost-ring);
+}
+
+/* Frosted Cream Cards across Hero, Works, Publications, Honors, Blogs & Archive */
+.hero-card,
+.work-card,
+.pub-list,
+.info-card,
+.blogs-hero,
+.writing-card,
+.blog-window {
+  background: var(--frost-surface);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  box-shadow: var(--frost-ring);
+}
+
+.writing-card[data-pinned="true"] {
+  box-shadow: var(--frost-ring), inset 0 2px 0 color-mix(in oklab, var(--clay) 48%, transparent);
+}
+
+.writing-card:hover,
+.work-card:hover,
+.info-card:hover {
+  box-shadow: var(--frost-ring-hover);
+}
+
+.blog-win-bar,
+.blog-win-foot {
+  background: var(--frost-bar);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.social-pill,
+.filter-pill:not(.is-active),
+.pub-expand-btn,
+.blog-win-btn:not(.is-primary):not(.is-active),
+.blog-quick-pill:not(.is-active) {
+  background: var(--frost-pill);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+}
+
+.lightbox {
+  background: rgba(24, 20, 17, 0.58);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+
+.lightbox-panel {
+  background: var(--frost-surface-strong);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: var(--frost-ring), 0 32px 68px -20px rgba(0, 0, 0, 0.45);
+}
