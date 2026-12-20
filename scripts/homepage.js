@@ -30,6 +30,7 @@
     const nav = document.querySelector('.nvs');
     const glide = nav ? nav.querySelector('.nav-glide') : null;
     const navLinks = nav ? Array.from(nav.querySelectorAll('a[data-section]')) : [];
+    const tocLinks = Array.from(document.querySelectorAll('.page-toc a[data-toc]'));
     const progressWrap = document.querySelector('.scroll-progress');
     const progressBar = progressWrap ? progressWrap.querySelector('i') : null;
     const dock = document.getElementById('reading-dock');
@@ -64,9 +65,13 @@
     const setActive = (link, instant = false) => {
       if (!link) return;
       activeLink = link;
+      const activeSec = link.dataset.section;
       navLinks.forEach(a => {
         if (a === link) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
+      });
+      tocLinks.forEach(a => {
+        a.classList.toggle('is-on', a.dataset.toc === activeSec);
       });
       moveGlide(link, instant);
     };
@@ -698,6 +703,50 @@
     });
   }
 
+  /* 11. Selected Works Exhibition Switcher (Featured Showcase <-> 4 Threads) */
+  function initWorksSwitcher() {
+    const switcher = document.querySelector('.works-switcher');
+    const panels = Array.from(document.querySelectorAll('.works-view-panel[data-works-panel]'));
+    if (!switcher || !panels.length) return;
+
+    const tabs = Array.from(switcher.querySelectorAll('.works-tab[data-works-tab]'));
+    const jumpBtns = Array.from(document.querySelectorAll('#works [data-works-tab]:not(.works-tab)'));
+
+    const activate = (target, scrollIntoView = false) => {
+      tabs.forEach(tab => {
+        const on = tab.dataset.worksTab === target;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach(panel => {
+        const show = panel.dataset.worksPanel === target;
+        panel.hidden = !show;
+        if (show) {
+          panel.querySelectorAll('video.reel-video').forEach(v => {
+            v.muted = true;
+            v.playsInline = true;
+            if (v.paused) v.play().catch(() => {});
+          });
+        }
+      });
+      if (scrollIntoView) {
+        const worksSec = document.getElementById('works');
+        if (worksSec) {
+          worksSec.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    };
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => activate(tab.dataset.worksTab, false));
+    });
+    jumpBtns.forEach(btn => {
+      btn.addEventListener('click', () => activate(btn.dataset.worksTab, true));
+    });
+
+    activate('showcase', false);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initNavAndScroll();
@@ -705,6 +754,7 @@
     initScrollReveal();
     initReelVideos();
     initLightbox();
+    initWorksSwitcher();
     initPubFilters();
     initWritingControls();
     initBlogWindow();

@@ -3121,52 +3121,65 @@ body {
 }
 
 /* ==========================================================================
-   Frosted Warm-Paper Tactile Reader Surface (v2026.12g)
-   Authentic CoworkerBench / HyVid dual-pass PNG paper-grain + matte frost
+   HyVid × Hyve 2.0 Frosted Alabaster Reader Surface (v2026.12h)
+   Matches Homepage snow-alabaster paper grain + Outfit/Geist Mono typography
    ========================================================================== */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../data/fonts/outfit.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../data/fonts/geist-mono.woff2") format("woff2");
+}
+
 :root {
   --paper-grain-url: url("../data/images/textures/paper-grain-light-v2.png");
   --frost-grain-url: url("../data/images/textures/grain-frost-v2.png");
-  --paper-bg: url("../data/images/textures/paper-grain-light-v2.png") fixed #f3ede2;
-  --frost-sheet: linear-gradient(165deg, rgba(253, 250, 245, 0.82) 0%, rgba(249, 245, 237, 0.74) 100%);
-  --frost-sub: linear-gradient(165deg, rgba(255, 253, 249, 0.70) 0%, rgba(246, 240, 230, 0.56) 100%);
-  --frost-tile: rgba(255, 253, 250, 0.74);
+  --paper-bg: url("../data/images/textures/paper-grain-light-v2.png") fixed #f7f4ee;
+  --frost-sheet: linear-gradient(168deg, rgba(255, 254, 251, 0.88) 0%, rgba(252, 250, 245, 0.82) 100%);
+  --frost-sub: linear-gradient(168deg, rgba(255, 254, 251, 0.78) 0%, rgba(248, 245, 238, 0.66) 100%);
+  --frost-tile: rgba(255, 254, 252, 0.84);
   --frost-ring:
-    0 0 0 1px rgba(42, 36, 32, 0.10),
-    inset 0 1px 0 rgba(255, 253, 248, 0.88),
-    0 1px 2px rgba(42, 32, 20, 0.035),
-    0 12px 30px -18px rgba(42, 30, 18, 0.17);
+    0 0 0 1px rgba(42, 36, 32, 0.09),
+    inset 0 1px 0 rgba(255, 254, 250, 0.92),
+    0 1px 2px rgba(42, 32, 20, 0.03),
+    0 10px 26px -18px rgba(42, 30, 18, 0.14);
 }
 
 :root.dark {
   --paper-grain-url: url("../data/images/textures/paper-grain-dark-v2.png");
-  --paper-bg: url("../data/images/textures/paper-grain-dark-v2.png") fixed #1d1a18;
-  --frost-sheet: linear-gradient(165deg, rgba(44, 40, 36, 0.78) 0%, rgba(34, 31, 28, 0.70) 100%);
-  --frost-sub: linear-gradient(165deg, rgba(44, 40, 36, 0.62) 0%, rgba(31, 28, 25, 0.50) 100%);
-  --frost-tile: rgba(50, 46, 42, 0.66);
+  --paper-bg: url("../data/images/textures/paper-grain-dark-v2.png") fixed #21201e;
+  --frost-sheet: linear-gradient(168deg, rgba(48, 47, 45, 0.82) 0%, rgba(38, 37, 35, 0.74) 100%);
+  --frost-sub: linear-gradient(168deg, rgba(46, 45, 43, 0.66) 0%, rgba(36, 35, 33, 0.54) 100%);
+  --frost-tile: rgba(52, 51, 48, 0.70);
   --frost-ring:
-    0 0 0 1px rgba(255, 246, 234, 0.095),
-    inset 0 1px 0 rgba(255, 248, 238, 0.09),
-    0 16px 36px -20px rgba(0, 0, 0, 0.66);
+    0 0 0 1px rgba(255, 246, 234, 0.09),
+    inset 0 1px 0 rgba(255, 248, 238, 0.075),
+    0 14px 32px -20px rgba(0, 0, 0, 0.62);
 }
 
 body {
   position: relative;
   background:
-    radial-gradient(64% 48% at 16% 0%, rgba(255, 251, 244, 0.56), transparent 68%),
-    radial-gradient(54% 48% at 86% 92%, rgba(196, 160, 112, 0.16), transparent 68%),
-    radial-gradient(40% 34% at 14% 16%, rgba(181, 93, 64, 0.08), transparent 68%),
+    radial-gradient(64% 48% at 16% 0%, rgba(255, 252, 246, 0.60), transparent 68%),
+    radial-gradient(54% 48% at 86% 92%, rgba(196, 160, 112, 0.10), transparent 68%),
     var(--paper-bg);
-  background-size: auto, auto, auto, 256px 256px;
+  background-size: auto, auto, 256px 256px;
 }
 
 :root.dark body {
   background:
-    radial-gradient(60% 45% at 18% 0%, rgba(255, 224, 190, 0.06), transparent 68%),
-    radial-gradient(52% 46% at 85% 88%, rgba(196, 148, 96, 0.08), transparent 66%),
-    radial-gradient(40% 34% at 16% 16%, rgba(220, 130, 99, 0.10), transparent 68%),
+    radial-gradient(60% 45% at 18% 0%, rgba(255, 228, 198, 0.045), transparent 68%),
+    radial-gradient(52% 46% at 85% 88%, rgba(196, 148, 96, 0.065), transparent 66%),
     var(--paper-bg);
-  background-size: auto, auto, auto, 256px 256px;
+  background-size: auto, auto, 256px 256px;
 }
 
 body::before {
@@ -3177,11 +3190,11 @@ body::before {
   pointer-events: none;
   background-image: var(--paper-grain-url);
   background-size: 256px 256px;
-  opacity: 0.72;
+  opacity: 0.58;
 }
 
 :root.dark body::before {
-  opacity: 0.76;
+  opacity: 0.64;
 }
 
 body::after {
@@ -3194,7 +3207,7 @@ body::after {
   background-image: var(--frost-grain-url);
   background-size: 256px 256px;
   mix-blend-mode: multiply;
-  opacity: 0.056;
+  opacity: 0.042;
 }
 
 :root.dark body::after {
@@ -3202,7 +3215,7 @@ body::after {
   background-image: var(--frost-grain-url);
   background-size: 256px 256px;
   mix-blend-mode: soft-light;
-  opacity: 0.068;
+  opacity: 0.052;
 }
 
 .page-shell,

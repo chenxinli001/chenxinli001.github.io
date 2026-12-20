@@ -1,5 +1,21 @@
 /* Chenxin Li Academic Homepage — Warm-Paper Editorial System
-   Inspired by HyVid OnePage (Warm-Paper Grain + Terracotta Clay + Paper-Damped Motion 2.1) */
+   Inspired by HyVid OnePage × Hyve 2.0 (Snow-Alabaster Tactile Paper + De-Noised Editorial Chrome) */
+
+/* Self-hosted open-source variable fonts (SIL OFL 1.1: Outfit + Geist Mono) */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../data/fonts/outfit.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../data/fonts/geist-mono.woff2") format("woff2");
+}
 
 :root {
   --bg: #f3ece0;
@@ -52,7 +68,7 @@
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
 
-  --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Outfit", "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Helvetica Neue", Arial, sans-serif;
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", Georgia, serif;
   --mono: "Geist Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -2344,86 +2360,116 @@ section[id] {
 }
 
 /* ==========================================================================
-   Frosted Warm-Paper Tactile System (v2026.12m)
-   Authentic CoworkerBench / HyVid dual-pass PNG paper-grain + matte frost
+   HyVid × Hyve 2.0 Tactile Alabaster & De-Noised Editorial System (v2026.12n)
+   Snow-alabaster paper grain + recessed segmented trays + exhibition showcase
    ========================================================================== */
 :root {
-  --bg: #f3ede2;
-  --paper-glow: rgba(255, 251, 244, 0.56);
-  --paper-parchment: rgba(196, 160, 112, 0.16);
+  --bg: #f7f4ee;
+  --surface-2: #efece4;
+  --card: rgba(255, 254, 250, 0.86);
+  --popover: rgba(255, 254, 251, 0.95);
+  --raised: rgba(250, 248, 243, 0.90);
+  --sunken: rgba(235, 230, 220, 0.78);
+  --ink: #22201d;
+  --ink-soft: #4a453f;
+  --muted: #666057;
+  --line-soft: rgba(42, 36, 32, 0.09);
+  --line: rgba(42, 36, 32, 0.15);
+  --line-hard: rgba(42, 36, 32, 0.24);
+  --clay: #c96442;
+  --clay-deep: #a85029;
+  --clay-soft: color-mix(in oklab, var(--clay) 11%, transparent);
+  --good-ink: #246550;
+  --good-bg: color-mix(in oklab, #4b8570 12%, transparent);
+  --paper-glow: rgba(255, 252, 246, 0.60);
+  --paper-parchment: rgba(196, 160, 112, 0.10);
   --paper-grain-url: url("../data/images/textures/paper-grain-light-v2.png");
   --frost-grain-url: url("../data/images/textures/grain-frost-v2.png");
   --paper-bg: url("../data/images/textures/paper-grain-light-v2.png") fixed var(--bg);
-  --frost-surface: linear-gradient(165deg, rgba(253, 250, 245, 0.80) 0%, rgba(249, 245, 237, 0.72) 100%);
-  --frost-surface-strong: linear-gradient(165deg, rgba(255, 253, 249, 0.88) 0%, rgba(251, 247, 240, 0.80) 100%);
-  --frost-bar: rgba(245, 239, 228, 0.74);
-  --frost-pill: rgba(253, 250, 245, 0.74);
-  --frost-sunken: rgba(232, 224, 212, 0.72);
+  --frost-surface: linear-gradient(168deg, rgba(255, 254, 251, 0.88) 0%, rgba(252, 250, 245, 0.80) 100%);
+  --frost-surface-strong: linear-gradient(168deg, rgba(255, 255, 252, 0.94) 0%, rgba(253, 251, 246, 0.88) 100%);
+  --frost-bar: color-mix(in oklab, var(--bg) 86%, transparent);
+  --frost-pill: rgba(255, 254, 251, 0.72);
+  --frost-sunken: color-mix(in oklab, var(--surface-2) 78%, transparent);
   --frost-ring:
-    0 0 0 1px rgba(42, 36, 32, 0.10),
-    inset 0 1px 0 rgba(255, 253, 248, 0.88),
-    0 1px 2px rgba(42, 32, 20, 0.035),
-    0 10px 26px -18px rgba(42, 32, 20, 0.16);
+    0 0 0 1px rgba(42, 36, 32, 0.088),
+    inset 0 1px 0 rgba(255, 254, 250, 0.92),
+    0 1px 2px rgba(42, 32, 20, 0.028),
+    0 10px 24px -18px rgba(42, 32, 20, 0.13);
   --frost-ring-hover:
-    0 0 0 1px color-mix(in oklab, var(--clay) 34%, rgba(42, 36, 32, 0.10)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-    0 14px 32px -18px rgba(42, 32, 20, 0.22);
+    0 0 0 1px rgba(42, 36, 32, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 30px -18px rgba(42, 32, 20, 0.19);
 }
 
 :root.dark {
-  --bg: #1d1a18;
-  --paper-glow: rgba(255, 224, 190, 0.06);
-  --paper-parchment: rgba(196, 148, 96, 0.08);
+  --bg: #21201e;
+  --surface-2: #2c2c2b;
+  --card: rgba(44, 44, 43, 0.82);
+  --popover: rgba(49, 48, 46, 0.92);
+  --raised: rgba(40, 39, 37, 0.86);
+  --sunken: rgba(24, 24, 22, 0.80);
+  --ink: #f0ede8;
+  --ink-soft: #ccc7bf;
+  --muted: #9e988f;
+  --line-soft: rgba(255, 248, 238, 0.095);
+  --line: rgba(255, 248, 238, 0.16);
+  --line-hard: rgba(255, 248, 238, 0.24);
+  --clay: #d97757;
+  --clay-deep: #e89474;
+  --clay-soft: color-mix(in oklab, var(--clay) 16%, transparent);
+  --good-ink: #7ec4a9;
+  --good-bg: color-mix(in oklab, #6cb096 18%, transparent);
+  --paper-glow: rgba(255, 228, 198, 0.045);
+  --paper-parchment: rgba(196, 148, 96, 0.065);
   --paper-grain-url: url("../data/images/textures/paper-grain-dark-v2.png");
   --paper-bg: url("../data/images/textures/paper-grain-dark-v2.png") fixed var(--bg);
-  --frost-surface: linear-gradient(165deg, rgba(44, 40, 36, 0.76) 0%, rgba(34, 31, 28, 0.68) 100%);
-  --frost-surface-strong: linear-gradient(165deg, rgba(50, 46, 42, 0.86) 0%, rgba(38, 34, 31, 0.78) 100%);
-  --frost-bar: rgba(29, 26, 24, 0.72);
-  --frost-pill: rgba(46, 42, 38, 0.72);
-  --frost-sunken: rgba(20, 18, 16, 0.70);
+  --frost-surface: linear-gradient(168deg, rgba(48, 47, 45, 0.82) 0%, rgba(38, 37, 35, 0.74) 100%);
+  --frost-surface-strong: linear-gradient(168deg, rgba(54, 53, 50, 0.90) 0%, rgba(42, 41, 39, 0.84) 100%);
+  --frost-bar: color-mix(in oklab, var(--bg) 88%, transparent);
+  --frost-pill: rgba(50, 49, 46, 0.72);
+  --frost-sunken: color-mix(in oklab, var(--surface-2) 82%, transparent);
   --frost-ring:
-    0 0 0 1px rgba(255, 246, 234, 0.095),
-    inset 0 1px 0 rgba(255, 246, 234, 0.08),
-    0 12px 28px -18px rgba(0, 0, 0, 0.62);
+    0 0 0 1px rgba(255, 246, 234, 0.09),
+    inset 0 1px 0 rgba(255, 246, 234, 0.065),
+    0 10px 26px -18px rgba(0, 0, 0, 0.58);
   --frost-ring-hover:
-    0 0 0 1px color-mix(in oklab, var(--clay) 42%, rgba(255, 246, 234, 0.10)),
-    inset 0 1px 0 rgba(255, 248, 238, 0.13),
-    0 18px 36px -18px rgba(0, 0, 0, 0.72);
+    0 0 0 1px rgba(255, 246, 234, 0.18),
+    inset 0 1px 0 rgba(255, 248, 238, 0.11),
+    0 16px 34px -18px rgba(0, 0, 0, 0.68);
 }
 
-/* Layer 1: Warm parchment radial washes over seamless tactile paper-grain PNG */
+/* Layer 1: Bright alabaster parchment light over seamless tactile paper-grain PNG */
 body {
   background:
     radial-gradient(64% 48% at 16% 0%, var(--paper-glow), transparent 68%),
     radial-gradient(54% 48% at 86% 92%, var(--paper-parchment), transparent 68%),
-    radial-gradient(40% 34% at 14% 18%, color-mix(in oklab, var(--clay) 8%, transparent), transparent 68%),
     var(--paper-bg);
-  background-size: auto, auto, auto, 256px 256px;
+  background-size: auto, auto, 256px 256px;
 }
 
 :root.dark body {
   background:
     radial-gradient(60% 45% at 18% 0%, var(--paper-glow), transparent 68%),
     radial-gradient(52% 46% at 85% 88%, var(--paper-parchment), transparent 66%),
-    radial-gradient(40% 34% at 16% 16%, color-mix(in oklab, var(--clay) 11%, transparent), transparent 68%),
     var(--paper-bg);
-  background-size: auto, auto, auto, 256px 256px;
+  background-size: auto, auto, 256px 256px;
 }
 
-/* Layer 2: Fixed fine warm-paper grain pass under cards (CoworkerBench / HyVid) */
+/* Layer 2: Tactile paper fiber under cards */
 body::before {
   inset: 0;
   z-index: 0;
   background-image: var(--paper-grain-url);
   background-size: 256px 256px;
-  opacity: 0.72;
+  opacity: 0.58;
 }
 
 :root.dark body::before {
-  opacity: 0.76;
+  opacity: 0.64;
 }
 
-/* Layer 3: Whisper-crisp matte frosted sandblast micro-grain pass OVER all cards */
+/* Layer 3: Crisp whisper-fine matte frosted sandblast pass OVER all cards */
 body::after {
   inset: 0;
   z-index: 32;
@@ -2431,7 +2477,7 @@ body::after {
   background-image: var(--frost-grain-url);
   background-size: 256px 256px;
   mix-blend-mode: multiply;
-  opacity: 0.056;
+  opacity: 0.042;
   animation: none;
   will-change: auto;
 }
@@ -2441,80 +2487,718 @@ body::after {
   background-image: var(--frost-grain-url);
   background-size: 256px 256px;
   mix-blend-mode: soft-light;
-  opacity: 0.068;
+  opacity: 0.052;
 }
 
-/* Frosted Paper-Glass Sticky Topbar & Floating Dock */
+/* ---------- Hyve Architectural De-Noising: Topbar & Nav ---------- */
 .topbar {
   background: var(--frost-bar);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border-bottom: 1px solid rgba(42, 36, 32, 0.10);
-  box-shadow: 0 1px 0 rgba(255, 253, 248, 0.55);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-bottom: 1px solid var(--line-soft);
+  box-shadow: none;
 }
 
 :root.dark .topbar {
-  border-bottom-color: rgba(255, 248, 238, 0.09);
-  box-shadow: 0 1px 0 rgba(255, 248, 236, 0.05);
+  border-bottom-color: var(--line-soft);
+  box-shadow: none;
 }
 
 .nvs {
   background: var(--frost-sunken);
-  backdrop-filter: blur(12px) saturate(125%);
-  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.topbar-pill,
+.nav-glide {
+  background: var(--popover);
+  box-shadow: 0 1px 3px rgba(24, 18, 12, 0.08), 0 0 0 1px var(--line-soft);
+}
+
+.nvs a[aria-current]::after,
+.nav-glide::after {
+  width: 12px;
+  margin-left: -6px;
+  height: 2px;
+  opacity: 0.85;
+}
+
+.topbar-pill {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--line-soft);
+  color: var(--ink-soft);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.topbar-pill:hover {
+  background: var(--popover);
+  border-color: var(--line-hard);
+  box-shadow: none;
+  color: var(--ink);
+}
+
 .reading-dock {
-  background: var(--frost-pill);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: var(--frost-ring);
+  background: var(--popover);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 8px 22px -14px rgba(34, 26, 18, 0.24);
 }
 
-/* Frosted Cream Cards across Hero, Works, Publications, Honors, Blogs & Archive */
+/* ---------- Frosted Alabaster Cards ---------- */
 .hero-card,
 .work-card,
 .pub-list,
 .info-card,
 .blogs-hero,
 .writing-card,
-.blog-window {
+.showcase-card,
+.works-index-wrap,
+.writing-index-wrap {
   background: var(--frost-surface);
-  backdrop-filter: blur(12px) saturate(125%);
-  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
   box-shadow: var(--frost-ring);
 }
 
 .writing-card[data-pinned="true"] {
-  box-shadow: var(--frost-ring), inset 0 2px 0 color-mix(in oklab, var(--clay) 48%, transparent);
+  box-shadow: var(--frost-ring);
 }
 
 .writing-card:hover,
 .work-card:hover,
-.info-card:hover {
+.info-card:hover,
+.showcase-card:hover {
   box-shadow: var(--frost-ring-hover);
 }
 
-.blog-win-bar,
-.blog-win-foot {
-  background: var(--frost-bar);
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+/* ---------- De-Noised Hero Social Strip & Key Signal Bar ---------- */
+.hero-signals {
+  display: grid;
+  grid-template-columns: 1.02fr 1.12fr 1.12fr 1.06fr;
+  gap: 10px 14px;
+  margin-top: 18px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
 }
 
-.social-pill,
-.filter-pill:not(.is-active),
-.pub-expand-btn,
-.blog-win-btn:not(.is-primary):not(.is-active),
-.blog-quick-pill:not(.is-active) {
-  background: var(--frost-pill);
-  backdrop-filter: blur(10px) saturate(125%);
-  -webkit-backdrop-filter: blur(10px) saturate(125%);
+.hero-sig {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hero-sig-val {
+  font: 600 13.5px/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-sig-val.is-clay {
+  color: var(--clay-deep);
+}
+
+.hero-sig-chip {
+  font: 600 10.5px/1 var(--mono);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--good-bg);
+  color: var(--good-ink);
+  letter-spacing: 0;
+}
+
+.hero-sig-lbl {
+  font-size: 11.8px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+
+.hero-card .social-bar {
+  margin-top: 14px;
+  gap: 6px;
+}
+
+.social-pill {
+  background: transparent;
+  border: 1px solid var(--line-soft);
+  box-shadow: none;
+  color: var(--ink-soft);
+  padding: 5px 11px;
+  font-size: 12.2px;
+  font-weight: 500;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.social-pill:hover {
+  background: var(--popover);
+  border-color: var(--line-hard);
+  color: var(--ink);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+/* ---------- Flat Inline Page TOC (HyVid Overview Style) ---------- */
+.page-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 18px 0 4px;
+  padding: 0 2px;
+}
+
+.page-toc-label {
+  font: 500 11.5px/1 var(--mono);
+  color: var(--muted);
+  margin-right: 4px;
+  letter-spacing: 0.02em;
+}
+
+.page-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.2px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.page-toc a i {
+  font-style: normal;
+  font: 600 10.5px/1 var(--mono);
+  color: var(--clay);
+  opacity: 0.85;
+}
+
+.page-toc a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.page-toc a.is-on {
+  background: var(--clay-soft);
+  color: var(--clay-deep);
+  border-color: color-mix(in oklab, var(--clay) 26%, transparent);
+}
+
+/* ---------- Recessed Segmented Pill Trays (Publications, Works, Blogs) ---------- */
+.pub-filters,
+.works-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--frost-sunken);
+  border: 1px solid var(--line-soft);
+  box-shadow: none;
+}
+
+.filter-pill,
+.works-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font: 500 12.2px/1.2 var(--sans);
+  cursor: pointer;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.filter-pill:hover,
+.works-tab:hover {
+  background: color-mix(in oklab, var(--popover) 55%, transparent);
+  color: var(--ink);
+  box-shadow: none;
+  transform: none;
+}
+
+.filter-pill.is-active,
+.works-tab.is-active {
+  background: var(--popover);
+  color: var(--clay-deep);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(24, 18, 12, 0.08), 0 0 0 1px var(--line-soft);
+}
+
+.filter-pill .count,
+.works-tab .count {
+  font: 500 10.8px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+  background: transparent;
+  padding: 0;
+}
+
+.filter-pill.is-active .count,
+.works-tab.is-active .count {
+  color: var(--clay);
+  opacity: 0.92;
+  background: transparent;
+}
+
+/* ---------- De-Noised Inline Editorial Links (Kills 100+ Competing Ovals) ---------- */
+.pub-links,
+.work-proj-row,
+.writing-actions {
+  gap: 4px 12px;
+}
+
+.pub-links .mini-link,
+.work-proj-row .mini-link,
+.writing-actions .mini-link,
+.showcase-links .mini-link,
+.works-index-links .mini-link,
+.writing-index-links .mini-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--clay-deep);
+  font: 500 12.2px/1.45 var(--sans);
+  text-decoration: none;
+  transition: color 0.14s var(--ease), opacity 0.14s var(--ease);
+}
+
+.pub-links .mini-link::after,
+.work-proj-row .mini-link::after,
+.writing-actions .mini-link::after,
+.showcase-links .mini-link::after,
+.works-index-links .mini-link::after,
+.writing-index-links .mini-link::after {
+  content: "↗";
+  font-size: 10.5px;
+  opacity: 0.62;
+  transition: transform 0.14s var(--ease), opacity 0.14s var(--ease);
+}
+
+.pub-links .mini-link:hover,
+.work-proj-row .mini-link:hover,
+.writing-actions .mini-link:hover,
+.showcase-links .mini-link:hover,
+.works-index-links .mini-link:hover,
+.writing-index-links .mini-link:hover {
+  background: transparent;
+  color: var(--clay);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  box-shadow: none;
+  transform: none;
+}
+
+.pub-links .mini-link:hover::after,
+.work-proj-row .mini-link:hover::after,
+.writing-actions .mini-link:hover::after,
+.showcase-links .mini-link:hover::after,
+.works-index-links .mini-link:hover::after,
+.writing-index-links .mini-link:hover::after {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.pub-links .mini-link.is-media,
+.work-proj-row .mini-link.is-media,
+.showcase-links .mini-link.is-media {
+  color: var(--muted);
+  font-weight: 450;
+}
+
+.pub-links .mini-link.is-media:hover,
+.work-proj-row .mini-link.is-media:hover,
+.showcase-links .mini-link.is-media:hover {
+  color: var(--ink);
+}
+
+.pub-expand-btn {
+  background: var(--popover);
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 1px 2px rgba(24, 18, 12, 0.04);
+  color: var(--ink-soft);
+  font: 500 12.5px/1 var(--sans);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.pub-expand-btn:hover {
+  border-color: var(--line-hard);
+  color: var(--ink);
+  background: var(--popover);
+}
+
+/* ---------- 01 Selected Works: Exhibition Showcase (HyVid Gallery Style) ---------- */
+.works-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 14px 0 16px;
+}
+
+.works-bar-note {
+  font: 500 11.8px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.showcase-card {
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.showcase-card:hover {
+  transform: translateY(-2px);
+}
+
+.showcase-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line-soft);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.showcase-media.is-light-fig {
+  background: #fbfaf7;
+}
+
+:root.dark .showcase-media.is-light-fig {
+  background: #272522;
+}
+
+.showcase-media img.sc-poster,
+.showcase-media img.sc-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--ease), opacity 0.25s var(--ease);
+}
+
+.showcase-media.is-contain img.sc-poster {
+  object-fit: contain;
+  padding: 10px;
+}
+
+.showcase-media img.sc-loop {
+  opacity: 0;
+}
+
+.showcase-card:hover .showcase-media img.sc-poster {
+  transform: scale(1.025);
+}
+
+.showcase-card:hover .showcase-media.has-loop img.sc-loop {
+  opacity: 1;
+}
+
+.sc-play-pill {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: rgba(20, 18, 16, 0.76);
+  color: #fffdf9;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+.showcase-card:hover .sc-play-pill {
+  background: var(--clay);
+  border-color: transparent;
+}
+
+.sc-duration {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(20, 18, 16, 0.68);
+  color: rgba(255, 252, 246, 0.92);
+  font: 500 11px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.showcase-body {
+  padding: 15px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.showcase-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.showcase-title {
+  margin: 0;
+  font: 600 16px/1.3 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.showcase-year {
+  font: 500 11.5px/1 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.showcase-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.showcase-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font: 500 11px/1.35 var(--sans);
+}
+
+.showcase-metric {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--good-bg);
+  color: var(--good-ink);
+  font: 600 11px/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.showcase-desc {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.showcase-links {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+/* ---------- Zero-Noise Index Table (Works Archive & Writing Archive — HyVid 周报速览 Style) ---------- */
+.works-index-wrap,
+.writing-index-wrap {
+  margin-top: 16px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.index-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  background: color-mix(in oklab, var(--raised) 70%, transparent);
+}
+
+.index-strip-title {
+  font: 600 12.5px/1.3 var(--sans);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.index-strip-hint {
+  font: 400 11.5px/1.3 var(--mono);
+  color: var(--muted);
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  transition: background-color 0.14s var(--ease);
+}
+
+.index-row:last-child {
+  border-bottom: 0;
+}
+
+.index-row:hover {
+  background: color-mix(in oklab, var(--clay-soft) 45%, transparent);
+}
+
+.index-row-tag {
+  font: 600 11px/1.2 var(--mono);
+  color: var(--clay-deep);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.index-row-tag.is-date {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.index-row-main {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.index-row-name {
+  font: 600 13.5px/1.4 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.index-row-name:hover {
+  color: var(--clay-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.index-row-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.works-index-links,
+.writing-index-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  white-space: nowrap;
+}
+
+.works-view-panel[hidden] {
+  display: none !important;
+}
+
+/* ---------- 04 Writing: Native Spotlight Grid (Replaces iframe) ---------- */
+.blogs-native-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.blogs-native-grid .writing-card {
+  border-radius: 15px;
+  padding: 18px 20px;
+}
+
+/* ---------- Responsive Refinements ---------- */
+@media (max-width: 860px) {
+  .hero-signals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .showcase-grid,
+  .blogs-native-grid {
+    grid-template-columns: 1fr;
+  }
+  .index-row {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+  .works-index-links,
+  .writing-index-links {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-signals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pub-filters,
+  .works-switcher {
+    border-radius: 16px;
+  }
+  .index-row {
+    grid-template-columns: 1fr;
+    padding: 11px 15px;
+  }
+  .works-index-links,
+  .writing-index-links {
+    grid-column: 1;
+  }
 }
 
 .lightbox {
-  background: rgba(24, 20, 17, 0.58);
+  background: rgba(24, 20, 17, 0.60);
   backdrop-filter: blur(12px) saturate(120%);
   -webkit-backdrop-filter: blur(12px) saturate(120%);
 }
