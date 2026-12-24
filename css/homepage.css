@@ -2724,6 +2724,7 @@ body::after {
   box-shadow: none;
   color: var(--muted);
   font: 500 12.2px/1.2 var(--sans);
+  text-decoration: none;
   cursor: pointer;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -2863,6 +2864,14 @@ body::after {
   justify-content: space-between;
   gap: 10px 14px;
   margin: 14px 0 16px;
+}
+
+.works-threads-bar {
+  margin: 22px 0 14px;
+}
+
+.work-card[id^="thread-"] {
+  scroll-margin-top: 84px;
 }
 
 .works-bar-note {
