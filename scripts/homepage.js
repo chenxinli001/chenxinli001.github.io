@@ -431,15 +431,15 @@
         if (filter === 'core') {
           expandBtn.hidden = false;
           expandBtn.dataset.next = 'all';
-          expandBtn.textContent = `Show all ${totalCount} publications (+${totalCount - coreCount} more)`;
+          expandBtn.textContent = 'Show full publication list';
         } else if (filter === 'all') {
           expandBtn.hidden = false;
           expandBtn.dataset.next = 'core';
-          expandBtn.textContent = `Collapse to Core ${coreCount}`;
+          expandBtn.textContent = 'Show selected publications';
         } else {
           expandBtn.hidden = false;
           expandBtn.dataset.next = 'all';
-          expandBtn.textContent = `Show all ${totalCount} publications`;
+          expandBtn.textContent = 'Show full publication list';
         }
       }
     };
