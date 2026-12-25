@@ -243,7 +243,7 @@ h1, h2, h3, p, ul {
 }
 
 .topbar-inner {
-  max-width: 1080px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 0 24px;
   height: 56px;
@@ -450,7 +450,7 @@ h1, h2, h3, p, ul {
 
 /* === Main Container === */
 .page-shell {
-  max-width: 1080px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 26px 24px 80px;
 }
@@ -1928,7 +1928,7 @@ section[id] {
 
 /* === Footer === */
 .site-foot {
-  max-width: 1080px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 18px 24px 68px;
   border-top: 1px solid var(--line-soft);

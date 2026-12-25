@@ -505,8 +505,7 @@
         apply(next);
       });
 
-      const hasPinnedFilter = blogFilters.some(b => b.dataset.blogFilter === 'pinned');
-      apply(hasPinnedFilter ? 'pinned' : 'all');
+      apply('all');
       return;
     }
 

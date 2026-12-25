@@ -3305,49 +3305,55 @@ body::after {
 
 /* ==========================================================================
    2026-12-25 Wide Editorial Reading Layout & Comfortable Typography Scale
-   Aligns blog container width (1080px) with personal homepage & upscales text
+   Spacious 1240px container + full-width inner blocks + upscaled typography
    ========================================================================== */
 .page-shell,
 .article-page,
 .publication-page {
-  width: min(1080px, calc(100% - 40px));
+  width: min(1240px, calc(100% - 48px)) !important;
+  max-width: 1240px !important;
   padding: 24px 0 80px;
 }
 
 .site-topbar,
 .hero-nav,
 .publication-page .site-topbar {
-  padding: 11px 22px;
+  width: 100% !important;
+  max-width: 1240px !important;
+  padding: 12px 24px;
   margin-bottom: 24px;
 }
 
 .brand-link,
 .hero-nav a:first-child {
-  font-size: 1.12rem;
+  font-size: 1.14rem;
 }
 
 .topbar-links {
   gap: 8px;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .topbar-links a {
-  height: 32px;
-  padding: 0 14px;
+  height: 34px;
+  padding: 0 15px;
 }
 
 .article-shell,
 .publication-page .article-shell,
 .icml-code-page .article-shell {
-  max-width: 1080px;
-  padding: 46px 58px 60px;
+  width: 100% !important;
+  max-width: 1240px !important;
+  padding: 48px 64px 64px;
 }
 
 .article-hero,
 .article-header,
 .publication-page .article-hero,
 .icml-code-page .article-hero {
-  margin-bottom: 32px;
+  width: 100% !important;
+  max-width: none !important;
+  margin-bottom: 34px;
   padding: 0 0 28px;
 }
 
@@ -3360,8 +3366,9 @@ body::after {
 .article-hero h1,
 .publication-page .article-hero h1,
 .icml-code-page .article-hero h1 {
-  max-width: none;
-  font-size: clamp(2.15rem, 3.6vw, 3.05rem) !important;
+  width: 100% !important;
+  max-width: none !important;
+  font-size: clamp(2.25rem, 3.6vw, 3.15rem) !important;
   line-height: 1.16;
   margin: 14px 0 12px;
 }
@@ -3369,30 +3376,34 @@ body::after {
 .article-subtitle,
 .publication-page .article-subtitle,
 .icml-code-page .article-subtitle {
-  max-width: none;
-  font-size: clamp(1.12rem, 1.5vw, 1.32rem) !important;
+  width: 100% !important;
+  max-width: none !important;
+  font-size: clamp(1.16rem, 1.55vw, 1.36rem) !important;
   line-height: 1.55;
 }
 
 .publication-byline {
-  font-size: 14px;
+  font-size: 14.5px;
   margin-top: 10px;
 }
 
 .article-dedication,
 .publication-page .article-dedication {
-  max-width: none;
-  font-size: 16.5px;
+  width: 100% !important;
+  max-width: none !important;
+  font-size: 17px;
   line-height: 1.78;
-  padding: 18px 22px;
+  padding: 18px 24px;
   margin-top: 20px;
 }
 
 .meta-grid,
 .publication-page .meta-grid {
-  padding: 14px 20px;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 14px 22px;
   margin-top: 18px;
-  gap: 14px 28px;
+  gap: 14px 32px;
 }
 
 .meta-grid span {
@@ -3400,9 +3411,11 @@ body::after {
 }
 
 .meta-grid strong {
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
+.article-section,
+.publication-page .lead-section,
 .article-section > p,
 .article-section > ul,
 .article-section > ol,
@@ -3410,170 +3423,179 @@ body::after {
 .article-section > h3,
 .article-section > h4,
 .article-section > blockquote,
+.article-section > table,
 .article-section > .math-block,
-.article-section > .citation-block {
-  max-width: none;
+.article-section > .citation-block,
+.visual-figure,
+.generated-image-figure,
+.table-figure {
+  width: 100% !important;
+  max-width: none !important;
 }
 
 .article-section h2,
 .publication-page .chapter-directory h2 {
-  font-size: clamp(1.48rem, 2.2vw, 1.85rem) !important;
+  font-size: clamp(1.52rem, 2.2vw, 1.9rem) !important;
   line-height: 1.28;
-  margin-top: 38px;
+  margin-top: 40px;
   margin-bottom: 16px;
 }
 
 .article-section h3 {
-  font-size: 1.26rem;
-  margin-top: 26px;
+  font-size: 1.3rem;
+  margin-top: 28px;
   margin-bottom: 10px;
 }
 
 .article-section h4 {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
 }
 
 .article-section p,
 .article-section li {
-  font-size: 17.5px;
+  max-width: none !important;
+  font-size: 18px;
   line-height: 1.82;
 }
 
 .zh-article .article-section p,
 .zh-article .article-section li {
-  font-size: 17px;
+  max-width: none !important;
+  font-size: 17.5px;
   line-height: 1.9;
 }
 
 .article-section blockquote {
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.78;
-  padding: 16px 22px;
+  padding: 18px 24px;
 }
 
 .article-section > table {
-  font-size: 15px !important;
+  font-size: 15.5px !important;
 }
 
 .visual-figure figcaption,
 .generated-image-figure figcaption,
 .table-figure figcaption {
-  font-size: 14.2px;
+  font-size: 14.5px;
   line-height: 1.65;
 }
 
 /* One-Page Brief & KPI Cards */
 .op-brief {
-  padding: 24px 28px;
-  margin: 20px 0 28px;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 26px 30px;
+  margin: 22px 0 30px;
 }
 
 .op-brief-kicker,
 .op-brief-sub {
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .op-kpis {
-  gap: 14px;
-  margin: 14px 0 18px;
+  gap: 16px;
+  margin: 16px 0 20px;
 }
 
 .op-kpi {
-  padding: 16px 18px;
+  padding: 18px 20px;
 }
 
 .op-kpi-val {
-  font-size: 1.52rem;
+  font-size: 1.56rem;
 }
 
 .op-kpi-label {
-  font-size: 14.5px;
-  margin-top: 4px;
+  font-size: 15px;
+  margin-top: 5px;
 }
 
 .op-kpi-note {
-  font-size: 13.5px;
-  line-height: 1.5;
-  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.52;
+  margin-top: 5px;
 }
 
 .op-row,
 .op-brief p {
-  font-size: 16px !important;
-  line-height: 1.72;
+  font-size: 16.5px !important;
+  line-height: 1.74;
 }
 
 .op-tag {
-  font-size: 12px;
-  padding: 4px 12px;
+  font-size: 12.2px;
+  padding: 4px 13px;
 }
 
 .op-col {
-  padding: 18px 20px;
+  padding: 20px 22px;
 }
 
 .op-col-tag {
-  font-size: 12px;
+  font-size: 12.2px;
 }
 
 .op-col h4 {
-  font-size: 1.18rem;
+  font-size: 1.22rem;
 }
 
 .op-col p {
-  font-size: 15.2px !important;
+  font-size: 15.5px !important;
   line-height: 1.68;
 }
 
 .op-eq {
-  font-size: 14.8px !important;
+  font-size: 15px !important;
 }
 
 /* Chapter Cards & Navigation */
 .publication-page .thesis-snapshot p {
-  font-size: 16.5px !important;
+  font-size: 17px !important;
   line-height: 1.76;
 }
 
 .publication-page .chapter-card {
-  padding: 20px 22px;
+  padding: 22px 24px;
 }
 
 .publication-page .chapter-card strong {
-  font-size: 19px;
+  font-size: 19.5px;
 }
 
 .publication-page .chapter-card em {
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.55;
 }
 
 .publication-page .chapter-start-actions a,
 .publication-page .chapter-link {
-  font-size: 14px;
-  padding: 8px 16px;
+  font-size: 14.5px;
+  padding: 9px 18px;
 }
 
 .next-series-link,
 .site-footer {
-  max-width: 1080px;
+  max-width: 1240px !important;
 }
 
 .icml-code-page .reason-card strong,
 .icml-code-page .candidate-card strong {
-  font-size: 16.5px;
+  font-size: 17px;
 }
 
 .icml-code-page .reason-card p,
 .icml-code-page .candidate-card p {
-  font-size: 15.5px;
+  font-size: 16px;
 }
 
 @media (max-width: 760px) {
   .page-shell,
   .article-page,
   .publication-page {
-    width: calc(100% - 24px);
+    width: calc(100% - 24px) !important;
     padding: 14px 0 48px;
   }
 
