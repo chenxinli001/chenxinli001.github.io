@@ -3218,3 +3218,70 @@ body::after {
   -webkit-backdrop-filter: blur(18px) saturate(135%);
   box-shadow: var(--frost-ring), 0 32px 68px -20px rgba(0, 0, 0, 0.45);
 }
+
+/* Compact single-line Harness & Labs footer strip under 04 Writing */
+.writing-more-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--card-ring);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.writing-more-label {
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clay-deep);
+  background: var(--clay-soft, rgba(180, 92, 52, 0.10));
+  padding: 5px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.writing-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.writing-more-links a {
+  color: var(--ink-soft, var(--ink));
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.16s var(--ease);
+}
+
+.writing-more-links a:hover {
+  color: var(--clay-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.writing-more-sep {
+  color: var(--muted);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.writing-more-all {
+  margin-left: auto;
+  font: 500 12.5px/1 var(--mono);
+  color: var(--clay-deep);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.writing-more-all:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
